@@ -61,4 +61,4 @@ glUniformMatrix4fv(modelviewMatrix, false, fb);
 m.popMatrix();
 ```
 
-You see that your code does not look that much different than before. But now you are officially using "modern" OpenGL and still have the benefits of the matrix stack known from legacy OpenGL. :)
+You see that your code does not look that much different than before. But now you are officially using "modern" OpenGL and still have the benefits of the matrix stack known from legacy OpenGL and you can now implement that scene graph rendering engine of yours using JOML's matrix stack. :)
