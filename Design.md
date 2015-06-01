@@ -1,16 +1,14 @@
 This article explains the design decisions behind JOML.
 
-Vector arithmetics
+Operators are methods
 ------------------
-Vector arithmetics comprises of all operations that work on vectors.
-This includes all operations taking vectors as parameters/operands.
-
 When working with vectors, we would really like to do this:
 ```Java
 v = (1, 2, 3);
 w = (2, 3, 4);
 z = v + w * 2;
 ```
+
 However, this is not valid Java syntax for three reasons:
 - the use of implicit types
 - the use of the illegal parentheses as vector constructor
@@ -20,7 +18,6 @@ Because Java does not have operator overloading, JOML needs to find a way to mak
 as painless as possible in Java.
 The natural way to do this is to think about operators as functions with an infix notation.
 If then give the symbols valid Java method names, we can make operators work like this:
-
 ```Java
 v = (1, 2, 3);
 w = (2, 3, 4);
@@ -28,9 +25,11 @@ z = v.add(w.mul(2));
 ```
 
 This solves the last of the above problems but keeps the first two.
+
+Classes and constructors
+------------------------
 We must now find a way to construct vectors in Java. And what would be more reasonable than using a Java *constructor*. :)
 With constructors we have to name our vector types. JOML chooses Vector3f to mean a vector comprising three single-precision floating point values:
-
 ```Java
 Vector3f v = new Vector3f(1, 2, 3);
 Vector3f w = new Vector3f(2, 3, 4);
@@ -40,6 +39,33 @@ Vector3f z = v.add(w.mul(2));
 The above is now valid Java, and in fact it would work this way in JOML.
 But in Java there is no such thing as "value types."
 This means that your vectors are objects in Java memory that have identity.
-Therefore, we must now define the *semantics* of each vector operation, specifying exactly what arguments that operation take and 
-what exactly the return value is, in terms of Java object identities.
+Therefore, we must now define the *semantics* of each vector operation, specifying exactly what arguments that operation takes and what exactly the return value is, in terms of Java object identities.
 
+Method contracts
+----------------
+The general contract for simple operators in JOML is the following:
+- the operator is implemented at least as instance method of the class of the left operand
+- in the case of a binary operator the method takes a single argument which is the right operand
+- if nothing else is mentioned then the result of the operation is written back to the object on which the method is invoked (i.e. the left operand)
+- the return value is the object on which the method is invoked
+- it is guaranteed for every operator that no operation produces wrong results due to the left and right operands being the identical/same Java objects
+
+An example of this is:
+```Java
+Vector3f v1 = new Vector3f(3, 2, 1);
+Vector3f v2 = new Vector3f(1, 2, 3);
+v1.add(v2);
+```
+The result is the component-wise sum of *v1* and *v2* which is then written back into *v1*. In this case, *v1* would now represent the vector (4, 4, 4).
+
+Optionally, the operator is implemented as a static method. If this is the case, then:
+- the method is declared in the class of the left operand
+- in the case of a binary operator the method takes three arguments. First the left operand, then the second operand and lastly the destination object into which to store the result
+- it is guaranteed that no operation produces wrong results due to the left and right operands being the identical/same Java objects
+
+An example of this is:
+```Java
+Vector3f v1 = new Vector3f(3, 2, 1);
+Vector3f v2 = new Vector3f(1, 2, 3);
+Vector3f.add(v1, v2, v1);
+```
