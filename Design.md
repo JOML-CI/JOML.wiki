@@ -69,8 +69,8 @@ The variable *v1* will now represent the vector (-3, -2, -1).
 Optionally, the operator is implemented as a static method. If this is the case, then:
 - the method is declared in the class of the left operand
 - in the case of a binary operator the method takes three arguments. First the left operand, then the second operand and lastly the destination object into which to store the result
-- in the case of a unary operator the method takes a single argument, which is the single operand
-- the method does not return a value (it is *void*)
+- in the case of a unary operator the method takes two arguments. First the single operand and then the destination object into which to store the result
+- the method does not return a value (its return type is *void*)
 - it is guaranteed that no operation produces wrong results due to the left and right operands being the identical/same Java objects
 
 An example of this is:
