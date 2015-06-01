@@ -51,13 +51,20 @@ The general contract for simple operators in JOML is the following:
 - the return value is the object on which the method is invoked
 - it is guaranteed for every operator that no operation produces wrong results due to the left and right operands being the identical/same Java objects
 
-An example of this is:
+An example of a binary operator implemented as instance method is *add*:
 ```Java
 Vector3f v1 = new Vector3f(3, 2, 1);
 Vector3f v2 = new Vector3f(1, 2, 3);
 v1.add(v2);
 ```
 The result is the component-wise sum of *v1* and *v2* which is then written back into *v1*. In this case, *v1* would now represent the vector (4, 4, 4).
+
+An example of a unary operator:
+```Java
+Vector3f v1 = new Vector3f(3, 2, 1);
+v1.negate();
+```
+The variable *v1* will now represent the vector (-3, -2, -1).
 
 Optionally, the operator is implemented as a static method. If this is the case, then:
 - the method is declared in the class of the left operand
