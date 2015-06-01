@@ -23,7 +23,14 @@ How does it look like?
 
 Imagine you have the following OpenGL code. The OpenGL method names depend on the binding in use. The following examples will use LWJGL 3:
 ```Java
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluPerspective(45.0f, 1.0f, 0.01f, 100.0f);
 glMatrixMode(GL_MODELVIEW);
+glLoadIdentity();
+gluLookAt(0.0f, 2.0f, 5.0f,
+          0.0f, 0.0f, 0.0f,
+          0.0f, 1.0f, 0.0f);
 glRotatef(45.0f, 0.0f, 0.0f, 1.0f);
 glTranslatef(1.0f, 0.0f, 0.0f);
 ...draw call...
@@ -36,16 +43,24 @@ glPopMatrix();
 Let's say you have switched to using shaders now instead of the fixed-function pipeline. With JOML you can still compose your transformation matrices in the same way like above. But now you would need to upload the final matrices as a shader uniform mat4 variable:
 ```Java
 FloatBuffer fb = <16 floats>;
-MatrixStack s = new MatrixStack();
-s.rotate(45.0f, 0.0f, 0.0f, 1.0f);
-s.translate(1.0f, 0.0f, 0.0f).get(fb);
+MatrixStack p = new MatrixStack();
+MatrixStack m = new MatrixStack();
+p.loadIdentity();
+p.perspective(45.0f, 1.0f, 0.01f, 100.0f);
+glUniformMatrix4fv(projectionMatrix, false, fb);
+m.loadIdentity();
+m.lookAt(0.0f, 2.0f, 5.0f,
+          0.0f, 0.0f, 0.0f,
+          0.0f, 1.0f, 0.0f);
+m.rotate(45.0f, 0.0f, 0.0f, 1.0f);
+m.translate(1.0f, 0.0f, 0.0f).get(fb);
 glUniformMatrix4fv(mat4Location, false, fb);
 ...draw call...
-s.pushMatrix();
-s.scale(0.5f, 0.5f, 0.5f).get(fb);
+m.pushMatrix();
+m.scale(0.5f, 0.5f, 0.5f).get(fb);
 glUniformMatrix4fv(mat4Location, false, fb);
 ...draw call...
-s.popMatrix();
+m.popMatrix();
 ```
 
 You see that your code does not look that much different than before. But now you are officially using "modern" OpenGL and still have the benefits of the matrix stack known from legacy OpenGL. :)
