@@ -21,14 +21,14 @@ Like with OpenGL's matrix stack, you can therefore build matrices out of simple 
 How does it look like?
 ----------------------
 
-Imagine you have the following OpenGL code (method names depending on the binding in use):
+Imagine you have the following OpenGL code. The OpenGL method names depend on the binding in use. The following examples will use LWJGL 3:
 ```Java
 glMatrixMode(GL_MODELVIEW);
-glRotate(45.0f, 0.0f, 0.0f, 1.0f);
-glTranslate(1.0f, 0.0f, 0.0f);
+glRotatef(45.0f, 0.0f, 0.0f, 1.0f);
+glTranslatef(1.0f, 0.0f, 0.0f);
 ...draw call...
 glPushMatrix();
-glScale(0.5f, 0.5f, 0.5f);
+glScalef(0.5f, 0.5f, 0.5f);
 ...draw call...
 glPopMatrix();
 ```
