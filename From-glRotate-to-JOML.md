@@ -5,14 +5,12 @@ With JOML you can continue using those functions!
 
 But why would you want to use JOML now?
 
-Execution speed
----------------
+### Execution speed
 JOML executes the matrix operations much faster than OpenGL.
 This is due to the fact that JOML's matrix operations are implemented in pure Java and thus do not have to cross the JNI bridge between the Java and the native driver world.
 And the JVM is able to much better optimize pure Java code.
 
-Making your way towards modern OpenGL
--------------------------------------
+### Making your way towards modern OpenGL
 If you plan to use more "modern" OpenGL without the use of the fixed-function pipeline, but you still like its matrix stack, you can switch to using JOML today!
 JOML provides you with the same matrix functions known from OpenGL as well as from the OpenGL Utility Library "GLU".
 
