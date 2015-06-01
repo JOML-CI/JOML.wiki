@@ -41,8 +41,8 @@ glPopMatrix();
 Let's say you have switched to using shaders now instead of the fixed-function pipeline. With JOML you can still compose your transformation matrices in the same way like above. But now you would need to upload the final matrices as a shader uniform mat4:
 ```Java
 FloatBuffer fb = <16 floats>;
-MatrixStack p = new MatrixStack();
-MatrixStack m = new MatrixStack();
+MatrixStack p = new MatrixStack(1); // stack-depth = 1
+MatrixStack m = new MatrixStack(2); // stack-depth = 2
 p.loadIdentity();
 p.perspective(45.0f, 1.0f, 0.01f, 100.0f).get(fb);
 glUniformMatrix4fv(projectionMatrix, false, fb);
