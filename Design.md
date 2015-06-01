@@ -17,7 +17,7 @@ However, this is not valid Java syntax for three reasons:
 Because Java does not have operator overloading, JOML needs to find a way to make vector arithmetic
 as painless as possible in Java.
 The natural way to do this is to think about operators as functions with an infix notation.
-If then give the symbols valid Java method names, we can make operators work like this:
+If we then give the symbols valid Java method names, we can make operators work like this:
 ```Java
 v = (1, 2, 3);
 w = (2, 3, 4);
