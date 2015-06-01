@@ -47,6 +47,7 @@ The general contract for simple operators in JOML is the following:
 - the operator is implemented at least as instance method of the class of the left operand
 - in the case of a binary operator the method takes a single argument which is the right operand
 - if nothing else is mentioned then the result of the operation is written back to the object on which the method is invoked (i.e. the left operand)
+- in the case of a unary operator the method does not take any arguments and the operation is applied to the object on which the method is invoked
 - the return value is the object on which the method is invoked
 - it is guaranteed for every operator that no operation produces wrong results due to the left and right operands being the identical/same Java objects
 
@@ -61,6 +62,8 @@ The result is the component-wise sum of *v1* and *v2* which is then written back
 Optionally, the operator is implemented as a static method. If this is the case, then:
 - the method is declared in the class of the left operand
 - in the case of a binary operator the method takes three arguments. First the left operand, then the second operand and lastly the destination object into which to store the result
+- in the case of a unary operator the method takes a single argument, which is the single operand
+- the method does not return a value (it is *void*)
 - it is guaranteed that no operation produces wrong results due to the left and right operands being the identical/same Java objects
 
 An example of this is:
