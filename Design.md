@@ -19,8 +19,7 @@ However, this is not valid Java syntax for three reasons:
 Because Java does not have operator overloading, JOML needs to find a way to make vector arithmetic
 as painless as possible in Java.
 The natural way to do this is to think about operators as functions with an infix notation.
-If we abandon the infix notation (and use prefix notation instead) and also give the symbols
-valid Java method names, we can make operators work like this:
+If then give the symbols valid Java method names, we can make operators work like this:
 
 ```Java
 v = (1, 2, 3);
@@ -30,12 +29,12 @@ z = v.add(w.mul(2));
 
 This solves the last of the above problems but keeps the first two.
 We must now find a way to construct vectors in Java. And what would be more reasonable than using a Java *constructor*. :)
-With constructors we have to name our vector types. JOML chooses Vector4f to mean a vector comprising four single-precision floating point values:
+With constructors we have to name our vector types. JOML chooses Vector3f to mean a vector comprising three single-precision floating point values:
 
 ```Java
-Vector4f v = new Vector4f(1, 2, 3);
-Vector4f w = new Vector4f(2, 3, 4);
-Vector4f z = v.add(w.mul(2));
+Vector3f v = new Vector3f(1, 2, 3);
+Vector3f w = new Vector3f(2, 3, 4);
+Vector3f z = v.add(w.mul(2));
 ```
 
 The above is now valid Java, and in fact it would work this way in JOML.
