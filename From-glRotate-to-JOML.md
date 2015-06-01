@@ -25,12 +25,12 @@ Imagine you have the following OpenGL code. The OpenGL method names depend on th
 ```Java
 glMatrixMode(GL_PROJECTION);
 glLoadIdentity();
-gluPerspective(45.0f, 1.0f, 0.01f, 100.0f);
+//gluPerspective(45.0f, 1.0f, 0.01f, 100.0f); <- actually not in LWJGL 3!
 glMatrixMode(GL_MODELVIEW);
 glLoadIdentity();
-gluLookAt(0.0f, 2.0f, 5.0f,
-          0.0f, 0.0f, 0.0f,
-          0.0f, 1.0f, 0.0f);
+//gluLookAt(0.0f, 2.0f, 5.0f,  <- actually not in LWJGL 3!
+//          0.0f, 0.0f, 0.0f,
+//          0.0f, 1.0f, 0.0f);
 glRotatef(45.0f, 0.0f, 0.0f, 1.0f);
 glTranslatef(1.0f, 0.0f, 0.0f);
 ...draw call...
