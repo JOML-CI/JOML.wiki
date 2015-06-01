@@ -46,7 +46,7 @@ FloatBuffer fb = <16 floats>;
 MatrixStack p = new MatrixStack();
 MatrixStack m = new MatrixStack();
 p.loadIdentity();
-p.perspective(45.0f, 1.0f, 0.01f, 100.0f);
+p.perspective(45.0f, 1.0f, 0.01f, 100.0f).get(fb);
 glUniformMatrix4fv(projectionMatrix, false, fb);
 m.loadIdentity();
 m.lookAt(0.0f, 2.0f, 5.0f,
@@ -54,11 +54,11 @@ m.lookAt(0.0f, 2.0f, 5.0f,
           0.0f, 1.0f, 0.0f);
 m.rotate(45.0f, 0.0f, 0.0f, 1.0f);
 m.translate(1.0f, 0.0f, 0.0f).get(fb);
-glUniformMatrix4fv(mat4Location, false, fb);
+glUniformMatrix4fv(modelviewMatrix, false, fb);
 ...draw call...
 m.pushMatrix();
 m.scale(0.5f, 0.5f, 0.5f).get(fb);
-glUniformMatrix4fv(mat4Location, false, fb);
+glUniformMatrix4fv(modelviewMatrix, false, fb);
 ...draw call...
 m.popMatrix();
 ```
