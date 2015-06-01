@@ -38,7 +38,7 @@ glScalef(0.5f, 0.5f, 0.5f);
 glPopMatrix();
 ```
 
-Let's say you have switched to using shaders now instead of the fixed-function pipeline. With JOML you can still compose your transformation matrices in the same way like above. But now you would need to upload the final matrices as a shader uniform mat4 variable:
+Let's say you have switched to using shaders now instead of the fixed-function pipeline. With JOML you can still compose your transformation matrices in the same way like above. But now you would need to upload the final matrices as a shader uniform mat4:
 ```Java
 FloatBuffer fb = <16 floats>;
 MatrixStack p = new MatrixStack();
