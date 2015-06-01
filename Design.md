@@ -29,7 +29,7 @@ z = v.add(w.mul(2));
 ```
 
 This solves the last of the above problems but keeps the first two.
-We must use now find a way to construct vectors in Java. And what would be more reasonable than using a *constructor*. :)
+We must now find a way to construct vectors in Java. And what would be more reasonable than using a Java *constructor*. :)
 With constructors we have to name our vector types. JOML chooses Vector4f to mean a vector comprising four single-precision floating point values:
 
 ```Java
