@@ -35,7 +35,7 @@ Matrix4f m = ...;
 m.get(fb);
 ```
 
-Now the matrix values are stored in the FloatBuffer in column-major order, which is just the order that OpenGL expects the values to be in. You can now go ahead and use [*glUniformMatrix4fv*](http://javadoc.lwjgl.org/org/lwjgl/opengl/GL20.html#glUniformMatrix4fv(int,%20boolean,%20java.nio.FloatBuffer)) to upload that FloatBuffer into your uniform mat4:
+Now the matrix values are stored in the FloatBuffer in [column-major](http://en.wikipedia.org/wiki/Row-major_order) order, which is just the order that OpenGL expects the values to be in. You can now go ahead and use [*glUniformMatrix4fv*](http://javadoc.lwjgl.org/org/lwjgl/opengl/GL20.html#glUniformMatrix4fv(int,%20boolean,%20java.nio.FloatBuffer)) to upload that FloatBuffer into your uniform mat4:
 
 ```Java
 glUseProgram(theProgram);
