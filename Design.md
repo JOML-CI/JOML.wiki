@@ -104,6 +104,9 @@ The above example stores a transformation in *m* that effectively is *S x T* whe
 
 ```Java
 Vector4f v = new Vector4f(4.0f, 2.0f, 2.0f, 1.0f);
-m.transform(v);
+Matrix4f m = new Matrix4f();
+m.translate(3.0f, 0.0f, 0.0f)
+ .scale(0.5f)
+ .transform(v);
 ```
 After this transformation which we can write as *T x S x v*, *v* will represent the vector (5, 1, 1).
