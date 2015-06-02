@@ -26,7 +26,7 @@ Uploading the matrix
 --------------------
 When using modern OpenGL with shaders you would now need to communicate that transformation to your shader program. There are numerous ways to do that in OpenGL, but the most common is to use a simple uniform mat4 in your shader.
 
-Now you first have to transfer the JOML matrix into a data structure to be used by your Java/OpenGL binding. We will use LWJGL 3. With LWJGL 3 you have the option of using Java NIO Buffers for that.
+Now you first have to transfer the JOML matrix into a data structure to be used by your Java/OpenGL binding. We will use [LWJGL 3](https://github.com/LWJGL/lwjgl3). With LWJGL 3 you have the option of using Java NIO Buffers for that.
 With JOML you would use a Java NIO *[FloatBuffer](http://docs.oracle.com/javase/7/docs/api/java/nio/FloatBuffer.html)* in the following way:
 
 ```Java
