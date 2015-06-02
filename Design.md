@@ -105,7 +105,7 @@ Matrix4f m = new Matrix4f();
 m.translate(3.0f, 0.0f, 0.0f)
  .scale(0.5f);
 ```
-The above example stores a transformation in *m* that effectively is *S x T* where *S* denotes the scaling transformation and *T* the translation. This means that any vector transformed by this transformation matrix will first get its components scaled by 0.5 and then added 3.0 to x:
+The above example stores a transformation in *m* that effectively is *T x S* where *T* denotes the translation transformation and *S* the scaling. Any vector transformed by this transformation matrix will first get its components scaled by 0.5 and then added 3.0 to x:
 
 ```Java
 Vector4f v = new Vector4f(4.0f, 2.0f, 2.0f, 1.0f);
