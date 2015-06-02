@@ -79,3 +79,10 @@ Vector3f v1 = new Vector3f(3, 2, 1);
 Vector3f v2 = new Vector3f(1, 2, 3);
 Vector3f.add(v1, v2, v1);
 ```
+
+Vectors as primitives
+---------------------
+Some methods that take vectors as parameters also have an overload taking the vector's components as separate parameters. This helps in reducing the allocations of temporary objects if you do not want to do any calculations on those vectors but merely use them as arguments for other methods.
+
+One example of this is *Matrix4f.lookAt()*. It reflects the GLU function [*gluPerspective()*](https://www.opengl.org/sdk/docs/man2/xhtml/gluLookAt.xml) and takes the three components of *eye*, *center* and *up* as separate float primitives.
+
