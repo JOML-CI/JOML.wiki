@@ -86,3 +86,18 @@ Some methods that take vectors as parameters also have an overload taking the ve
 
 One example of this is *Matrix4f.lookAt()*. It reflects the GLU function [*gluPerspective()*](https://www.opengl.org/sdk/docs/man2/xhtml/gluLookAt.xml) and takes the three components of *eye*, *center* and *up* as separate float primitives.
 
+Post-multiplied transformations
+-----------------------------
+All transformation methods provided by Matrix4f come in two fashions:
+- as an instance method that post-multiplies the transformation to the Matrix4f object on which it is invoked
+- as an instance method that sets the Matrix4f to that transformation, regardless of what that Matrix4f was before
+
+Post-multiplying means that whenever we have a matrix *A* the result of calling a transformation method on *A*, such as *scale()*, will set *A* to be the result of *A x S*, where *S* denotes that *scale* transformation:
+
+```Java
+Matrix4f m = new Matrix4f();
+m.translate(2.0f, 0.0f, 0.0f)
+ .scale(0.5f);
+```
+The above example stores a transformation in *m* that effectively is *S x T* where *S* denotes the scaling transformation and *T* the translation. This means that any vector transformed by this transformation matrix will first get its components scaled by 0.5 and then added 2.0 to x.
+
