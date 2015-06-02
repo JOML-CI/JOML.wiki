@@ -1,0 +1,44 @@
+If you want to use modern OpenGL without OpenGL's matrix stack functions glTranslate, glRotate, glPushMatrix, etc., you are probably wondering, how you would go about building the transformation matrices now?
+
+We have the answer for this: JOML to the rescue! :)
+
+Rotate, scale and translate
+---------------------------
+Three of the most basic affine transformations are translation, scaling and rotation. Using these three building blocks you can create any non-perspective transformation you want to move your objects around in the scene.
+
+In the following example, we will show you how to use JOML for that. First we will build a transformation matrix allowing us to rotate any object 90 degrees about the Y-axis. Then it should scale the object by a factor of 0.5 in all axes. And lastly, we want to translate 2.0 units in x:
+```Java
+Matrix4f m = new Matrix4f();
+m.translate(2.0f, 0.0f, 0.0f)
+ .scale(0.5)
+ .rotate(90.0f, 0.0f, 1.0f, 0.0f);
+```
+
+Using the matrix *m* you can now apply this specified transformation to any *Vector4f* vector you want:
+```Java
+Vector4f v = new Vector4f(1.0f, 2.0f, 3.0f, 1.0f);
+m.transform(v);
+```
+
+Now, the vector *v* will contain its transformed position.
+
+Uploading the matrix
+--------------------
+When using modern OpenGL with shaders you would now need to communicate that transformation to your shader program. There are numerous ways to do that in OpenGL, but the most common is to use a simple uniform mat4 in your shader.
+
+Now you first have to transfer the JOML matrix into a data structure to be used by your Java/OpenGL binding. We will use LWJGL 3. With LWJGL 3 you have the option of using Java NIO Buffers for that.
+With JOML you would use a Java NIO *[FloatBuffer](http://docs.oracle.com/javase/7/docs/api/java/nio/FloatBuffer.html)* in the following way:
+
+```Java
+FloatBuffer fb = BufferUtils.createFloatBuffer(16);
+Matrix4f m = ...;
+m.get(fb);
+```
+
+Now the matrix values are stored in the FloatBuffer in column-major order, which is just the order that OpenGL expects the values to be in. You can now go ahead and use [*glUniformMatrix4fv*](http://javadoc.lwjgl.org/org/lwjgl/opengl/GL20.html#glUniformMatrix4fv(int,%20boolean,%20java.nio.FloatBuffer)) to upload that FloatBuffer into your uniform mat4:
+
+```Java
+glUseProgram(theProgram);
+int mat4Location = glUniformLocation(theProgram, "yourUniformName");
+glUniformMatrix4fv(mat4Location, false, fb);
+```
