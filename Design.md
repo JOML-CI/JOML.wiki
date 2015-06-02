@@ -95,6 +95,11 @@ All transformation methods provided by Matrix4f come in two fashions:
 Post-multiplying means that whenever we have a matrix *A* the result of calling a transformation method on *A*, such as *scale()*, will set *A* to be the result of *A x S*, where *S* denotes that *scale* transformation.
 This post-multiplication is also exactly what OpenGL does with its own matrix stack operations, such as _glTranslate()_, _glScale()_ and also with the GLU function _gluLookAt()_.
 
+Providing a post-multiplied version of a transformation operation has the following advantages:
+- You can chain multiple transformations together without explicit multiplication after each step
+- Multiplication can be performed more efficiently since with simple transformations most of the matrix elements are known to be zero or one. So JOML will not do a full matrix multiplication when you call *scale()* or *translate()*
+
+The following is a simple example of using the post-multiplying methods in a fluent interface style:
 ```Java
 Matrix4f m = new Matrix4f();
 m.translate(3.0f, 0.0f, 0.0f)
