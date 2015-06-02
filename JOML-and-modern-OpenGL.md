@@ -24,6 +24,8 @@ Now, the vector *v* will contain its transformed position.
 
 Uploading the matrix
 --------------------
+Of course you do not want your Java program to transform your model vertices. You want your graphics card to do that.
+
 When using modern OpenGL with shaders you would now need to communicate that transformation to your shader program. There are numerous ways to do that in OpenGL, but the most common is to use a simple uniform mat4 in your shader.
 
 Now you first have to transfer the JOML matrix into a data structure to be used by your Java/OpenGL binding. We will use [LWJGL 3](https://github.com/LWJGL/lwjgl3). With LWJGL 3 you have the option of using Java NIO Buffers for that.
