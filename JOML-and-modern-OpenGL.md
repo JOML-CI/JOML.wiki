@@ -10,7 +10,7 @@ In the following example, we will show you how to use JOML for that. First we wi
 ```Java
 Matrix4f m = new Matrix4f();
 m.translate(2.0f, 0.0f, 0.0f)
- .scale(0.5)
+ .scale(0.5f)
  .rotate(90.0f, 0.0f, 1.0f, 0.0f);
 ```
 
@@ -20,7 +20,7 @@ Vector4f v = new Vector4f(1.0f, 2.0f, 3.0f, 1.0f);
 m.transform(v);
 ```
 
-Now, the vector *v* will contain its transformed position.
+Now, the vector *v* will contain its transformed position (3.5, 1.0, -0.5).
 
 Uploading the matrix
 --------------------
