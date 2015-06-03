@@ -29,13 +29,13 @@ Typically, you need rotate, scale and translate to transform your models in the 
 Since you also most likely want to have a perspective projection, where objects closer to the camera appear bigger than objects farther away, you can use *Matrix4f.perspective()*, which applies a symmetric-frustum perspective projection:
 ```Java
 Matrix4f m = new Matrix4f();
-m.projection(45.0f, (float)width/height, 0.01f, 100.0f)
+m.perspective(45.0f, (float)width/height, 0.01f, 100.0f)
  .lookAt(0.0f, 1.0f, 5.0f,
          0.0f, 0.0f, 0.0f,
          0.0f, 1.0f, 0.0f);
 ```
 
-The above will create a camera transformation which will locate the camera at (0, 1, 5) and make it look at the origin.
+The above will create a perspective camera transformation and locate the camera at (0, 1, 5) and make it look at the origin.
 
 Uploading the matrix
 --------------------
