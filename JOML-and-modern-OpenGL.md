@@ -22,6 +22,21 @@ m.transform(v);
 
 Now, the vector *v* will contain its transformed position (3.5, 1.0, -0.5).
 
+Camera transformation
+---------------------
+Typically, you need rotate, scale and translate to transform your models in the scene. For a camera transformation, this would be quite unhandy. For this you can use *Matrix4f.lookAt()* to position your camera in the scene and make it look at a given point.
+
+Since you also most likely want to have a perspective projection, where objects closer to the camera appear bigger than objects farther away, you can use *Matrix4f.perspective()*, which applies a symmetric-frustum perspective projection:
+```Java
+Matrix4f m = new Matrix4f();
+m.projection(45.0f, (float)width/height, 0.01f, 100.0f)
+ .lookAt(0.0f, 1.0f, 5.0f,
+         0.0f, 0.0f, 0.0f,
+         0.0f, 1.0f, 0.0f);
+```
+
+The above will create a camera transformation which will locate the camera at (0, 1, 5) and make it look at the origin.
+
 Uploading the matrix
 --------------------
 Of course you do not want your Java program to transform your model vertices. You want your graphics card to do that.
