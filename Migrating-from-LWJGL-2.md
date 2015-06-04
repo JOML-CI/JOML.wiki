@@ -8,7 +8,7 @@ JOML uses a very similar design compared to LWJGL 2's util vecmath classes. All 
 - as instance methods operating on the object itself and changing its value
 - as static methods accepting the source object and the destination object which will hold the result
 
-The methods rotate, translate and scale also do post-multiplication of their respective transformations with the current matrix values.
+The methods _rotate()_, _translate()_ and _scale()_ also do post-multiplication of their respective transformations with the current matrix values.
 
 One important difference is the handling of NIO FloatBuffers when getting values from or writing values into a FloatBuffer. In LWJGL 2 the position of the FloatBuffer will be incremented by load and store operations.
 In JOML the position _will not_ be changed!
