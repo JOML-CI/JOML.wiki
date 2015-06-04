@@ -12,16 +12,16 @@ The methods rotate, translate and scale also do post-multiplication of their res
 
 Some operations have different names or do not exist (currently) in JOML, though, and these are listed in the following table:
 
-| LWJGL 2         | JOML              |
-| --------------- |-------------------|
-| setIdentity     | identity          |
-| setZero         | zero              |
-| load            | set               |
-| loadTransposed  | N/A               |
-| store           | get               |
-| storeTransposed | N/A               |
-| store3f         | N/A               |
-| determinant3x3  | N/A               |
+| LWJGL 2         | JOML              | Alternative in JOML  |
+| --------------- |-------------------|----------------------|
+| setIdentity     | identity          |                      |
+| setZero         | zero              |                      |
+| load            | set               |                      |
+| loadTransposed  | N/A               |M.set(), M.transpose()|
+| store           | get               |                      |
+| storeTransposed | N/A               |M.get(TM),TM.transpose(),TM.get()|
+| store3f         | N/A               |                      |
+| determinant3x3  | N/A               |                      |
 
 GLU operations
 --------------
