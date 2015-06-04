@@ -68,3 +68,5 @@ The following table contains the differences between LWJGL 2's GLU class and JOM
 The method _unproject()_ comes in two versions:
 - as instance method for unprojecting from the Matrix4f on which the method is invoked, which is expected to contain the projection matrix (including any view or model transformations)
 - a static method for unprojecting from two given _proj_ and _view_ matrices. These latter arguments are effectively the swapped _modelMatrix_ and _projMatrix_ parameters from LWJGL 2's _GLU.gluUnproject()_, to better reflect the interface of the native GLU function
+
+To stay allocation-free and perform the necessary matrix inversion without altering any original source matrix, both versions of _unproject()_ take an additional Matrix4f parameter, which will hold the inverse of the input matrices when the method returns.
