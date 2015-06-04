@@ -11,6 +11,7 @@ JOML uses a very similar design compared to LWJGL 2's util vecmath classes. All 
 The methods rotate, translate and scale also do post-multiplication of their respective transformations with the current matrix values.
 
 Some operations have different names or do not exist (currently) in JOML, though, and these are listed in the following table:
+
 | LWJGL 2         | JOML              |
 | --------------- |-------------------|
 | setIdentity     | identity          |
