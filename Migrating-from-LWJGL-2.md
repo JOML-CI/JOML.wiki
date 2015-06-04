@@ -38,3 +38,13 @@ FloatBuffer fb = BufferUtils.createFloatBuffer(16);
 m.get(fb);
 glLoadMatrixf(fb);
 ```
+
+The following table contains the differences between LWJGL 2's GLU class and JOML's Matrix4f class:
+
+| LWJGL 2         | JOML              |
+| --------------- |-------------------|
+| gluPerspective  | perspective       |
+| gluLookAt       | lookAt            |
+| gluProject      | N/A               |
+| gluUnProject    | N/A               |
+| gluPickMatrix   | N/A               |
