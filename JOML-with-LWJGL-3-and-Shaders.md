@@ -58,12 +58,14 @@ public class ShaderExample {
 
         glfwSetKeyCallback(window, keyCallback = new GLFWKeyCallback() {
             @Override
-            public void invoke(long window, int key, int scancode, int action, int mods) {
+            public void invoke(long window, int key, 
+                    int scancode, int action, int mods) {
                 if (key == GLFW_KEY_ESCAPE && action == GLFW_RELEASE)
                     glfwSetWindowShouldClose(window, GL_TRUE);
             }
         });
-        glfwSetFramebufferSizeCallback(window, fbCallback = new GLFWFramebufferSizeCallback() {
+        glfwSetFramebufferSizeCallback(window, 
+                fbCallback = new GLFWFramebufferSizeCallback() {
             @Override
             public void invoke(long window, int w, int h) {
                 if (w > 0 && h > 0) {
@@ -81,27 +83,27 @@ public class ShaderExample {
         );
 
         glfwMakeContextCurrent(window);
-        glfwSwapInterval(0);
+        glfwSwapInterval(1);
         glfwShowWindow(window);
     }
 
     void renderCube() {
         glBegin(GL_QUADS);
-        glColor3f( 1.0f, 1.0f, 0.0f );
+        glColor3f(   1.0f,  1.0f,  0.0f );
         glVertex3f(  0.5f, -0.5f, -0.5f );
         glVertex3f(  0.5f,  0.5f, -0.5f );
         glVertex3f( -0.5f,  0.5f, -0.5f );
         glVertex3f( -0.5f, -0.5f, -0.5f );
-        glColor3f( 0.0f, 1.0f, 1.0f );
-        glVertex3f(  0.5f, -0.5f, 0.5f );
-        glVertex3f(  0.5f,  0.5f, 0.5f );
-        glVertex3f( -0.5f,  0.5f, 0.5f );
-        glVertex3f( -0.5f, -0.5f, 0.5f );
-        glColor3f(  1.0f,  0.0f,  1.0f );
-        glVertex3f( 0.5f, -0.5f, -0.5f );
-        glVertex3f( 0.5f,  0.5f, -0.5f );
-        glVertex3f( 0.5f,  0.5f,  0.5f );
-        glVertex3f( 0.5f, -0.5f,  0.5f );
+        glColor3f(   0.0f,  1.0f,  1.0f );
+        glVertex3f(  0.5f, -0.5f,  0.5f );
+        glVertex3f(  0.5f,  0.5f,  0.5f );
+        glVertex3f( -0.5f,  0.5f,  0.5f );
+        glVertex3f( -0.5f, -0.5f,  0.5f );
+        glColor3f(   1.0f,  0.0f,  1.0f );
+        glVertex3f(  0.5f, -0.5f, -0.5f );
+        glVertex3f(  0.5f,  0.5f, -0.5f );
+        glVertex3f(  0.5f,  0.5f,  0.5f );
+        glVertex3f(  0.5f, -0.5f,  0.5f );
         glColor3f(   0.0f,  1.0f,  0.0f );
         glVertex3f( -0.5f, -0.5f,  0.5f );
         glVertex3f( -0.5f,  0.5f,  0.5f );
@@ -125,6 +127,7 @@ public class ShaderExample {
 
         glClearColor(0.6f, 0.7f, 0.8f, 1.0f);
         glEnable(GL_DEPTH_TEST);
+        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
         long firstTime = System.nanoTime();
 
@@ -159,7 +162,8 @@ public class ShaderExample {
             glViewport(0, 0, width, height);
 
             // Create a view-projection matrix
-            viewProjMatrix.setPerspective(45.0f, (float)width/height, 0.01f, 100.0f)
+            viewProjMatrix.setPerspective(45.0f, (float)width/height,
+                                          0.01f, 100.0f)
                           .lookAt(0.0f, 2.0f, 4.0f,
                                   0.0f, 0.0f, 0.0f,
                                   0.0f, 1.0f, 0.0f)
