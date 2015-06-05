@@ -16,12 +16,10 @@ import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class LwjglDemo {
-    // We need to strongly reference callback instances.
     GLFWErrorCallback errorCallback;
     GLFWKeyCallback   keyCallback;
     GLFWFramebufferSizeCallback fbCallback;
 
-    // The window handle
     long window;
     int width;
     int height;
@@ -34,45 +32,36 @@ public class LwjglDemo {
     FloatBuffer fb = BufferUtils.createFloatBuffer(16);
 
     void run() {
-        System.out.println("Hello JOML " + Sys.getVersion() + "!");
-
         try {
             init();
             loop();
 
-            // Release window and window callbacks
             glfwDestroyWindow(window);
             keyCallback.release();
         } finally {
-            // Terminate GLFW and release the GLFWerrorfun
             glfwTerminate();
             errorCallback.release();
         }
     }
 
     void init() {
-        // Setup an error callback. The default implementation
-        // will print the error message in System.err.
         glfwSetErrorCallback(errorCallback = errorCallbackPrint(System.err));
 
-        // Initialize GLFW. Most GLFW functions will not work before doing this.
         if ( glfwInit() != GL11.GL_TRUE )
             throw new IllegalStateException("Unable to initialize GLFW");
 
         // Configure our window
-        glfwDefaultWindowHints(); // optional, the current window hints are already the default
-        glfwWindowHint(GLFW_VISIBLE, GL_FALSE); // the window will stay hidden after creation
-        glfwWindowHint(GLFW_RESIZABLE, GL_TRUE); // the window will be resizable
+        glfwDefaultWindowHints();
+        glfwWindowHint(GLFW_VISIBLE, GL_FALSE);
+        glfwWindowHint(GLFW_RESIZABLE, GL_TRUE);
 
         int WIDTH = 300;
         int HEIGHT = 300;
 
-        // Create the window
         window = glfwCreateWindow(WIDTH, HEIGHT, "Hello World!", NULL, NULL);
         if ( window == NULL )
             throw new RuntimeException("Failed to create the GLFW window");
 
-        // Setup a key callback. It will be called every time a key is pressed, repeated or released.
         glfwSetKeyCallback(window, keyCallback = new GLFWKeyCallback() {
             @Override
             public void invoke(long window, int key, int scancode, int action, int mods) {
@@ -80,7 +69,6 @@ public class LwjglDemo {
                     glfwSetWindowShouldClose(window, GL_TRUE); // We will detect this in our rendering loop
             }
         });
-        // Setup a framebuffer callback to get notified about resizes.
         glfwSetFramebufferSizeCallback(window, fbCallback = new GLFWFramebufferSizeCallback() {
             @Override
             public void invoke(long window, int w, int h) {
@@ -91,21 +79,15 @@ public class LwjglDemo {
             }
         });
 
-        // Get the resolution of the primary monitor
         ByteBuffer vidmode = glfwGetVideoMode(glfwGetPrimaryMonitor());
-        // Center our window
         glfwSetWindowPos(
             window,
             (GLFWvidmode.width(vidmode) - WIDTH) / 2,
             (GLFWvidmode.height(vidmode) - HEIGHT) / 2
         );
 
-        // Make the OpenGL context current
         glfwMakeContextCurrent(window);
-        // Enable v-sync
-        glfwSwapInterval(1);
- 
-        // Make the window visible
+        glfwSwapInterval(0);
         glfwShowWindow(window);
     }
 
@@ -145,11 +127,6 @@ public class LwjglDemo {
     }
 
     void loop() {
-        // This line is critical for LWJGL's interoperation with GLFW's
-        // OpenGL context, or any context that is managed externally.
-        // LWJGL detects the context that is current in the current thread,
-        // creates the ContextCapabilities instance and makes the OpenGL
-        // bindings available for use.
         GLContext.createFromCurrent();
 
         // Set the clear color
@@ -160,8 +137,6 @@ public class LwjglDemo {
         // Remember the current time.
         long firstTime = System.nanoTime();
 
-        // Run the rendering loop until the user has attempted to close
-        // the window or has pressed the ESCAPE key.
         while ( glfwWindowShouldClose(window) == GL_FALSE ) {
             // Build time difference between this and first time. 
             long thisTime = System.nanoTime();
@@ -182,23 +157,19 @@ public class LwjglDemo {
 
             // Build a model-view matrix which first rotates the cube about the 
             // Y-axis and then lets a "camera" look at that cube from a certain distance.
-            viewMatrix.setLookAt(0.0f, 2.0f, 4.0f,
+            viewMatrix.setLookAt(0.0f, 1.0f, 2.0f,
                                  0.0f, 0.0f, 0.0f,
                                  0.0f, 1.0f, 0.0f)
                       .rotate(angle, 0.0f, 1.0f, 0.0f).get(fb);
             glMatrixMode(GL_MODELVIEW);
             glLoadMatrixf(fb);
 
-            // clear the framebuffer
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); 
 
             // Render a simple cube
             renderCube();
 
-            glfwSwapBuffers(window); // swap the color buffers
-
-            // Poll for window events.
-            // The key and framebuffer callbacks above will only be invoked during this call.
+            glfwSwapBuffers(window);
             glfwPollEvents();
         }
     }
