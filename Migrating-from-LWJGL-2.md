@@ -61,12 +61,12 @@ The following table contains the differences between LWJGL 2's GLU class and JOM
 | --------------- |-------------------|
 | gluPerspective  | perspective       |
 | gluLookAt       | lookAt            |
-| gluProject      | N/A               |
+| gluProject      | project           |
 | gluUnProject    | unproject         |
 | gluPickMatrix   | N/A               |
 
-The method _unproject()_ comes in two versions:
-- as instance method for unprojecting from the Matrix4f on which the method is invoked, which is expected to contain the projection matrix (including any view or model transformations)
-- a static method for unprojecting from two given _proj_ and _view_ matrices. These latter arguments are effectively the swapped _modelMatrix_ and _projMatrix_ parameters from LWJGL 2's _GLU.gluUnproject()_, to better reflect the interface of the native GLU function
+The methods _project()_ and _unproject()_ come in two versions:
+- as instance method for un/projecting from the Matrix4f on which the method is invoked, which is expected to contain the projection matrix (including any view or model transformations)
+- a static method for un/projecting from two given _proj_ and _view_ matrices. These latter arguments are effectively the swapped _modelMatrix_ and _projMatrix_ parameters from LWJGL 2's _GLU.gluUnproject()_, to better reflect the interface of the native GLU function
 
-To stay allocation-free and perform the necessary matrix inversion without altering any original source matrix, both versions of _unproject()_ take an additional Matrix4f parameter, which will hold the inverse of the input matrices when the method returns.
+To stay allocation-free and perform the necessary matrix multiplication and inversion without altering any original source matrix, both versions of _unproject()_ as well as the static version of _project()_ take an additional Matrix4f parameter, which will hold the inverse as well as the product of the input matrices when the method returns.
