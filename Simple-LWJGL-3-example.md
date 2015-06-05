@@ -179,10 +179,12 @@ public class LwjglDemo {
             glMatrixMode(GL_PROJECTION);
             glLoadMatrixf(fb);
 
-            // Build a view model-view matrix which first rotates the cube and
-            // then lets a "camera" look at that cube from a certain distance.
+            // Build a model-view matrix which first rotates the cube about the 
+            // Y-axis and then lets a "camera" look at that cube from a certain distance.
             viewMatrix.identity()
-                      .lookAt(0.0f, 2.0f, 4.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f)
+                      .lookAt(0.0f, 2.0f, 4.0f,
+                              0.0f, 0.0f, 0.0f,
+                              0.0f, 1.0f, 0.0f)
                       .rotate(angle, 0.0f, 1.0f, 0.0f).get(fb);
             glMatrixMode(GL_MODELVIEW);
             glLoadMatrixf(fb);
