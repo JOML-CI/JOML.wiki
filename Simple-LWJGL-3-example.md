@@ -3,7 +3,6 @@ The following is a version of the simple ["Getting Started"](http://www.lwjgl.or
 ```Java
 import org.joml.Matrix4f;
 import org.lwjgl.BufferUtils;
-import org.lwjgl.Sys;
 import org.lwjgl.glfw.*;
 import org.lwjgl.opengl.*;
 
