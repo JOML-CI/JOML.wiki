@@ -46,7 +46,7 @@ public class LwjglDemo {
     void init() {
         glfwSetErrorCallback(errorCallback = errorCallbackPrint(System.err));
 
-        if ( glfwInit() != GL11.GL_TRUE )
+        if (glfwInit() != GL11.GL_TRUE)
             throw new IllegalStateException("Unable to initialize GLFW");
 
         // Configure our window
@@ -63,12 +63,14 @@ public class LwjglDemo {
 
         glfwSetKeyCallback(window, keyCallback = new GLFWKeyCallback() {
             @Override
-            public void invoke(long window, int key, int scancode, int action, int mods) {
-                if ( key == GLFW_KEY_ESCAPE && action == GLFW_RELEASE )
-                    glfwSetWindowShouldClose(window, GL_TRUE); // We will detect this in our rendering loop
+            public void invoke(long window, int key,
+                    int scancode, int action, int mods) {
+                if (key == GLFW_KEY_ESCAPE && action == GLFW_RELEASE)
+                    glfwSetWindowShouldClose(window, GL_TRUE);
             }
         });
-        glfwSetFramebufferSizeCallback(window, fbCallback = new GLFWFramebufferSizeCallback() {
+        glfwSetFramebufferSizeCallback(window,
+                fbCallback = new GLFWFramebufferSizeCallback() {
             @Override
             public void invoke(long window, int w, int h) {
                 if (w > 0 && h > 0) {
@@ -97,16 +99,16 @@ public class LwjglDemo {
         glVertex3f(  0.5f,  0.5f, -0.5f );
         glVertex3f( -0.5f,  0.5f, -0.5f );
         glVertex3f( -0.5f, -0.5f, -0.5f );
-        glColor3f( 0.0f, 1.0f, 1.0f );
-        glVertex3f(  0.5f, -0.5f, 0.5f );
-        glVertex3f(  0.5f,  0.5f, 0.5f );
-        glVertex3f( -0.5f,  0.5f, 0.5f );
-        glVertex3f( -0.5f, -0.5f, 0.5f );
-        glColor3f(  1.0f,  0.0f,  1.0f );
-        glVertex3f( 0.5f, -0.5f, -0.5f );
-        glVertex3f( 0.5f,  0.5f, -0.5f );
-        glVertex3f( 0.5f,  0.5f,  0.5f );
-        glVertex3f( 0.5f, -0.5f,  0.5f );
+        glColor3f(   0.0f,  1.0f,  1.0f );
+        glVertex3f(  0.5f, -0.5f,  0.5f );
+        glVertex3f(  0.5f,  0.5f,  0.5f );
+        glVertex3f( -0.5f,  0.5f,  0.5f );
+        glVertex3f( -0.5f, -0.5f,  0.5f );
+        glColor3f(   1.0f,  0.0f,  1.0f );
+        glVertex3f(  0.5f, -0.5f, -0.5f );
+        glVertex3f(  0.5f,  0.5f, -0.5f );
+        glVertex3f(  0.5f,  0.5f,  0.5f );
+        glVertex3f(  0.5f, -0.5f,  0.5f );
         glColor3f(   0.0f,  1.0f,  0.0f );
         glVertex3f( -0.5f, -0.5f,  0.5f );
         glVertex3f( -0.5f,  0.5f,  0.5f );
@@ -146,16 +148,19 @@ public class LwjglDemo {
             // Make the viewport always fill the whole window.
             glViewport(0, 0, width, height);
 
-            // Build the projection matrix in JOML using a vertical field-of-view of 45 degrees
-            // and compute the correct aspect ratio based on window width and height.
-            // Make sure to cast them to float before dividing, or else we would do an
-            // integer division!
-            projMatrix.setPerspective(45.0f, (float)width/height, 0.01f, 100.0f).get(fb);
+            // Build the projection matrix in JOML using a vertical
+            // field-of-view of 45 degrees and compute the correct
+            // aspect ratio based on window width and height.
+            // Make sure to cast them to float before dividing, or
+            // else we would do an integer division!
+            projMatrix.setPerspective(45.0f, (float)width/height,
+                                      0.01f, 100.0f).get(fb);
             glMatrixMode(GL_PROJECTION);
             glLoadMatrixf(fb);
 
-            // Build a model-view matrix which first rotates the cube about the 
-            // Y-axis and then lets a "camera" look at that cube from a certain distance.
+            // Build a model-view matrix which first rotates the cube
+            // about the Y-axis and then lets a "camera" look at that
+            // cube from a certain distance.
             viewMatrix.setLookAt(0.0f, 1.0f, 2.0f,
                                  0.0f, 0.0f, 0.0f,
                                  0.0f, 1.0f, 0.0f)
