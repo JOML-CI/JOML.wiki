@@ -1,6 +1,7 @@
 The following is a version of the simple ["Getting Started"](http://www.lwjgl.org/guide) demo on the LWJGL 3 site. It uses JOML to build a perspective projection and the model-view transformation, which are then submitted to the OpenGL GL_PROJECTION and GL_MODELVIEW matrix stacks:
 
 ```Java
+import org.joml.Matrix4f;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.Sys;
 import org.lwjgl.glfw.*;
