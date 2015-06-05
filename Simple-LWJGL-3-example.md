@@ -153,10 +153,10 @@ public class LwjglDemo {
 
         // Set the clear color
         glClearColor(0.6f, 0.7f, 0.8f, 1.0f);
-        glColor4f(1.0f, 0.0f, 0.0f, 1.0f);
+        // Enable depth testing
         glEnable(GL_DEPTH_TEST);
 
-        // Initially remember the current time.
+        // Remember the current time.
         long firstTime = System.nanoTime();
 
         // Run the rendering loop until the user has attempted to close
