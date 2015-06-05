@@ -1,4 +1,4 @@
-The following example is a version of the simple "Getting Started" demo on the LWJGL 3 site. It uses JOML to build a perspective projection and the model-view transformation in one matrix, which is then submitted to OpenGL via a shader uniform:
+The following example is a version of the simple ["Getting Started"](http://www.lwjgl.org/guide) demo on the LWJGL 3 site. It uses JOML to build a perspective projection and the model-view transformation in one matrix, which is then submitted to OpenGL via a shader uniform:
 
 ```Java
 package org.joml.lwjgl;
