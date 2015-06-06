@@ -45,7 +45,6 @@ public class LwjglDemo {
 
     void init() {
         glfwSetErrorCallback(errorCallback = errorCallbackPrint(System.err));
-
         if (glfwInit() != GL11.GL_TRUE)
             throw new IllegalStateException("Unable to initialize GLFW");
 
@@ -94,7 +93,7 @@ public class LwjglDemo {
 
     void renderCube() {
         glBegin(GL_QUADS);
-        glColor3f( 1.0f, 1.0f, 0.0f );
+        glColor3f(   1.0f,  1.0f,  0.0f );
         glVertex3f(  0.5f, -0.5f, -0.5f );
         glVertex3f(  0.5f,  0.5f, -0.5f );
         glVertex3f( -0.5f,  0.5f, -0.5f );
@@ -157,6 +156,8 @@ public class LwjglDemo {
                                       0.01f, 100.0f).get(fb);
             glMatrixMode(GL_PROJECTION);
             glLoadMatrixf(fb);
+            
+            projMatrix.toString();
 
             // Build a model-view matrix which first rotates the cube
             // about the Y-axis and then lets a "camera" look at that
@@ -167,6 +168,8 @@ public class LwjglDemo {
                       .rotate(angle, 0.0f, 1.0f, 0.0f).get(fb);
             glMatrixMode(GL_MODELVIEW);
             glLoadMatrixf(fb);
+            
+            viewMatrix.toString();
 
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); 
 
