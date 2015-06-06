@@ -13,3 +13,8 @@ JOML uses the JUnit test framework for all of its unit tests. In order to remain
 Most IDEs, such as Eclipse, have built-in support for JUnit to let you develop unit tests and execute them from within the IDE.
 
 Make sure that all unit tests pass before committing them to the git branch which you use for the Pull Request.
+
+Also when creating new test classes and test methods, make sure to follow Maven's and JUnit's naming conventions:
+- Test classes must either start or end with **Test**
+- Test classes must extend **junit.framework.TestCase**
+- Methods in a test class must begin with **test**
