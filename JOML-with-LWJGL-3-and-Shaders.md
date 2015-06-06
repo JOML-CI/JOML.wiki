@@ -83,7 +83,7 @@ public class ShaderExample {
         );
 
         glfwMakeContextCurrent(window);
-        glfwSwapInterval(1);
+        glfwSwapInterval(0);
         glfwShowWindow(window);
     }
 
@@ -164,20 +164,20 @@ public class ShaderExample {
             // Create a view-projection matrix
             viewProjMatrix.setPerspective(45.0f, (float)width/height,
                                           0.01f, 100.0f)
-                          .lookAt(0.0f, 2.0f, 4.0f,
+                          .lookAt(0.0f, 1.0f, 3.0f,
                                   0.0f, 0.0f, 0.0f,
                                   0.0f, 1.0f, 0.0f)
                           .rotate(angle, 0.0f, 1.0f, 0.0f)
                           .get(fb);
-            
+
             // Upload the matrix stored in the FloatBuffer to the 
             // shader uniform.
             glUniformMatrix4fv(matLocation, false, fb);
 
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-            
+
             renderCube();
-            
+
             glfwSwapBuffers(window);
             glfwPollEvents();
         }
