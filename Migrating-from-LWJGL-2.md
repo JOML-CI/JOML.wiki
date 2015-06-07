@@ -32,7 +32,6 @@ The same table for vector operations in Vector4f:
 | --------------- |-------------------|----------------------|
 | translate       | add               |                      |
 | normalise       | normalize         |                      |
-| angle           | N/A               | acos(a.dot(b)/(a.length()*b.length()))|
 | load            | N/A               | 4 x FloatBuffer.get  |
 | scale           | mul               |                      |
 | store           | N/A               | 4 x FloatBuffer.put  |
