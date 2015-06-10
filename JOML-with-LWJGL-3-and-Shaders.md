@@ -188,3 +188,5 @@ public class ShaderExample {
     }
 }
 ```
+
+This demo is part of the [joml-lwjgl3-demos](https://github.com/JOML-CI/joml-lwjgl3-demos) suite and can be seen [here](https://github.com/JOML-CI/joml-lwjgl3-demos/blob/master/src/org/joml/lwjgl/ShaderExample.java).
