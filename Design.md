@@ -87,13 +87,13 @@ Some methods that take vectors as parameters also have an overload taking the ve
 One example of this is *Matrix4f.lookAt()*. It reflects the GLU function [*gluLookAt()*](https://www.opengl.org/sdk/docs/man2/xhtml/gluLookAt.xml) and takes the three components of *eye*, *center* and *up* as separate float primitives.
 
 Post-multiplied transformations
------------------------------
+-------------------------------
 All transformation methods provided by Matrix4f come in two fashions:
 - as an instance method that post-multiplies the transformation to the Matrix4f object on which it is invoked
 - as an instance method that sets the Matrix4f to that transformation, regardless of what that Matrix4f was before
 
 Post-multiplying means that whenever we have a matrix *A* the result of calling a transformation method on *A*, such as *scale()*, will set *A* to be the result of *A x S*, where *S* denotes that *scale* transformation.
-This post-multiplication is also exactly what OpenGL does with its own matrix stack operations, such as _glTranslate()_, _glScale()_ and also with the GLU function _gluLookAt()_.
+This post-multiplication is also exactly what OpenGL does with its own matrix stack operations, such as _glTranslate()_, _glScale()_ and also with the GLU functions _gluLookAt()_ and _gluPerspective()_.
 
 Providing a post-multiplied version of a transformation operation has the following advantages:
 - You can chain multiple transformations together without explicit multiplication after each step
@@ -115,3 +115,20 @@ m.translate(3.0f, 0.0f, 0.0f)
  .transform(v);
 ```
 After this transformation which we can write as *T x S x v*, *v* will represent the vector (5, 1, 1).
+
+Overload with _dest_ parameter
+------------------------------
+
+Methods whose computation result is a function of `this` and a supplied parameter, such as the Matrix4f methods that apply their transformations via post-multiplication, support an additional overload taking a `dest` parameter. These overloads allow to store the resulting transformation in another matrix different from `this`.
+
+This is useful if you want to store the intermediate result of many transformation processes in separate matrices, such as the projection and view matrices, as is shown in the following example:
+
+```Java
+Matrix4f proj = new Matrix4f();
+Matrix4f viewProj = new Matrix4f();
+viewProj.perspective(45.0f, 1.0f, 0.01f, 100.0f, proj)
+        .lookAt(0.0f, 1.0f, 3.0f,
+                0.0f, 0.0f, 0.0f,
+                0.0f, 1.0f, 0.0f);
+```
+In the above example, we store the single perspective projection transformation into `proj` and the combination of both the projection and the view transformation in `viewProj`.
