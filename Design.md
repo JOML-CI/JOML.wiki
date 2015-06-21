@@ -124,11 +124,13 @@ Methods whose computation result is a function of `this` and a supplied paramete
 This is useful if you want to store the intermediate result of many transformation processes in separate matrices, such as the projection and view matrices, as is shown in the following example:
 
 ```Java
-Matrix4f proj = new Matrix4f();
+Quaternion mirrorOrientation = ...;
+Vector3f mirrorPosition = ...;
 Matrix4f view = new Matrix4f();
-view.perspective(45.0f, 1.0f, 0.01f, 100.0f, proj)
-    .lookAt(0.0f, 1.0f, 3.0f,
+Matrix4f reflect = new Matrix4f();
+view.lookAt(0.0f, 1.0f, 3.0f,
             0.0f, 0.0f, 0.0f,
-            0.0f, 1.0f, 0.0f);
+            0.0f, 1.0f, 0.0f)
+    .reflect(mirrorOrientation, mirrorPosition, reflect);
 ```
-In the above example, we store the single perspective projection transformation into `proj` and the view transformation in `view`.
+In the above example, we store the normal view/camera transformation into `view` and a separate reflection matrix into `reflect` using the overload with a _dest_ parameter in order to keep the `view` matrix intact.
