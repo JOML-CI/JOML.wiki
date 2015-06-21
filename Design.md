@@ -125,10 +125,10 @@ This is useful if you want to store the intermediate result of many transformati
 
 ```Java
 Matrix4f proj = new Matrix4f();
-Matrix4f viewProj = new Matrix4f();
-viewProj.perspective(45.0f, 1.0f, 0.01f, 100.0f, proj)
-        .lookAt(0.0f, 1.0f, 3.0f,
-                0.0f, 0.0f, 0.0f,
-                0.0f, 1.0f, 0.0f);
+Matrix4f view = new Matrix4f();
+view.perspective(45.0f, 1.0f, 0.01f, 100.0f, proj)
+    .lookAt(0.0f, 1.0f, 3.0f,
+            0.0f, 0.0f, 0.0f,
+            0.0f, 1.0f, 0.0f);
 ```
-In the above example, we store the single perspective projection transformation into `proj` and the combination of both the projection and the view transformation in `viewProj`.
+In the above example, we store the single perspective projection transformation into `proj` and the view transformation in `view`.
