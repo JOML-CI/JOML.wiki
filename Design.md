@@ -121,7 +121,7 @@ Overload with _dest_ parameter
 
 Methods whose computation result is a function of `this` and a supplied parameter, such as the Matrix4f methods that apply their transformations via post-multiplication, support an additional overload taking a `dest` parameter. These overloads allow to store the resulting transformation in another matrix different from `this`.
 
-This is useful if you want to store the intermediate result of many transformation processes in separate matrices, such as the projection and view matrices, as is shown in the following example:
+This is useful if you want to store the intermediate result of many transformation processes in separate matrices, as is shown in the following example:
 
 ```Java
 Quaternion mirrorOrientation = ...;
