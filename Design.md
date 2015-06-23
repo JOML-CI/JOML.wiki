@@ -1,4 +1,4 @@
-This article explains the design decisions behind JOML.
+This article explains the design decisions behind JOML, following its [[design goals|Goals]].
 
 Operators are methods
 ------------------
