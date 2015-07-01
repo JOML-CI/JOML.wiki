@@ -62,6 +62,7 @@ The following table contains the differences between LWJGL 2's GLU class and JOM
 | gluLookAt       | lookAt            |
 | gluProject      | project           |
 | gluUnProject    | unproject         |
+| gluOrtho2D      | ortho2D           |
 | gluPickMatrix   | N/A               |
 
 The methods _project()_ and _unproject()_ come in two versions:
