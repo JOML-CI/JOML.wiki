@@ -20,11 +20,12 @@ Some Matrix4f operations have different names or do not exist (currently) in JOM
 | setIdentity     | identity          |                      |
 | setZero         | zero              |                      |
 | load            | set               |                      |
-| loadTransposed  | N/A               |M.set(), M.transpose()|
 | store           | get               |                      |
+| determinant3x3  | N/A               |                      |
+| loadTransposed  | N/A               |M.set(), M.transpose()|
 | storeTransposed | N/A               |M.get(TM),TM.transpose(),TM.get()|
 | store3f         | N/A               |                      |
-| determinant3x3  | N/A               |                      |
+
 
 The same table for vector operations in Vector4f:
 
