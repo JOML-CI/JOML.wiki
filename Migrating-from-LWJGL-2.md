@@ -21,7 +21,7 @@ Some Matrix4f operations have different names or do not exist (currently) in JOM
 | setZero         | zero              |                      |
 | load            | set               |                      |
 | store           | get               |                      |
-| determinant3x3  | N/A               |                      |
+| determinant3x3  | determinant3x3    |                      |
 | loadTransposed  | N/A               |M.set(), M.transpose()|
 | storeTransposed | N/A               |M.get(TM),TM.transpose(),TM.get()|
 | store3f         | N/A               |                      |
