@@ -57,6 +57,6 @@ You can now go ahead and use [*glUniformMatrix4fv*](http://javadoc.lwjgl.org/org
 
 ```Java
 glUseProgram(theProgram);
-int mat4Location = glUniformLocation(theProgram, "yourUniformName");
+int mat4Location = glGetUniformLocation(theProgram, "yourUniformName");
 glUniformMatrix4fv(mat4Location, false, fb);
 ```
