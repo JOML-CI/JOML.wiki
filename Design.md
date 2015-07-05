@@ -134,3 +134,9 @@ view.lookAt(0.0f, 1.0f, 3.0f,
     .reflect(mirrorOrientation, mirrorPosition, reflect);
 ```
 In the above example, we store the normal view/camera transformation into `view` and a separate reflection matrix into `reflect` using the overload with a _dest_ parameter in order to keep the `view` matrix intact.
+
+Angles are given in radians
+---------------------------
+
+All methods in JOML that use angles as one or more parameters, such as _Matrix4f.rotate_ or _Matrix4f.perspective_, expect the values to be in radians.
+When porting your OpenGL/GLU code to JOML therefore please make sure to convert to radians at those places by either using fractions of PI for typical values such as 90 or 180 degrees, or use _Math.toRadians_ or dividing the degrees value by an application-defined constant of _180 * PI_.
