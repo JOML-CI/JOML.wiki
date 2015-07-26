@@ -12,6 +12,11 @@ This is because GitHub cannot create pull requests on dedicated commits, but onl
 Code you want to contribute MUST build with Maven 3 under a JDK8 and succeed without any errors and warnings in any build stages (compile, javadoc, packaging).
 This specifically includes JDK8 JavaDoc's doclint to not output any errors or warnings.
 
+Every class, method and constructor MUST have JavaDocs that express the intent of the class and the semantics of the method. All method parameters MUST be described with their possible value ranges. If a method throws an exception of any kind, that exception MUST be documented using the `@throws` JavaDoc statement.
+If a method returns a non-void result, this MUST be documented using the `@return` statement.
+
+Additional JavaDoc comments that express possible limitations of the method or hints to better suited methods for certain sequences of calls with certain arguments SHOULD be added.
+
 Additionally, code you contribute SHOULD be tested using unit tests.
 
 ## How to write test cases
