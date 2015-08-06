@@ -30,3 +30,8 @@ Also when creating new test classes and test methods, make sure to follow Maven'
 - Test classes must either start or end with **Test**
 - Test classes must extend **junit.framework.TestCase**
 - Methods in a test class must begin with **test**
+
+## Reformatting the Sources
+
+Commits will not be accepted that merely reformat the sources (Java sources or JavaDocs). So, please do not use an auto formatter provided by your IDE.
+Every commit that you contribute must make the essence of the change visible.
