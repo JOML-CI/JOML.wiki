@@ -23,9 +23,9 @@ You can also use the latest snapshot release, which is deployed on oss.sonatype.
       <enabled>true</enabled>
     </snapshots>
   </repository>
-</repositores>
+</repositories>
 ```
-Now, you can use a SNAPSHOT version, such as `1.5.2-SNAPSHOT` in the version tag of your JOML dependency.
+Now, you can use a SNAPSHOT version, such as `1.5.1-SNAPSHOT` in the version tag of your JOML dependency.
 
 ## Gradle Setup
 
@@ -37,7 +37,7 @@ repositories {
     url "https://oss.sonatype.org/content/repositories/snapshots/"
   }
 }
-project.ext.jomlVersion = "+" 
+project.ext.jomlVersion = "1.5.0" 
 dependencies {
   compile "org.joml:joml:${jomlVersion}"
 }
