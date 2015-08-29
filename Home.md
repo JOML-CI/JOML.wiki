@@ -9,7 +9,7 @@ JOML is deployed to Maven Central. In order to use JOML with Maven, add the foll
 <dependency>
   <groupId>org.joml</groupId>
   <artifactId>joml</artifactId>
-  <version>1.5.0</version>
+  <version>1.6.0</version>
 </dependency>
 ```
 
@@ -37,7 +37,7 @@ repositories {
     url "https://oss.sonatype.org/content/repositories/snapshots/"
   }
 }
-project.ext.jomlVersion = "1.5.0" 
+project.ext.jomlVersion = "1.6.0" 
 dependencies {
   compile "org.joml:joml:${jomlVersion}"
 }
