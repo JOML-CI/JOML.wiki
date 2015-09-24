@@ -9,7 +9,6 @@ import org.lwjgl.opengl.*;
 import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
 
-import static org.lwjgl.glfw.Callbacks.*;
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.system.MemoryUtil.*;
@@ -44,8 +43,8 @@ public class LwjglDemo {
     }
 
     void init() {
-        glfwSetErrorCallback(errorCallback = errorCallbackPrint(System.err));
-        if (glfwInit() != GL11.GL_TRUE)
+        glfwSetErrorCallback(errorCallback = GLFWErrorCallback.createPrint(System.err));
+        if (glfwInit() != GL_TRUE)
             throw new IllegalStateException("Unable to initialize GLFW");
 
         // Configure our window
@@ -61,7 +60,6 @@ public class LwjglDemo {
             throw new RuntimeException("Failed to create the GLFW window");
 
         glfwSetKeyCallback(window, keyCallback = new GLFWKeyCallback() {
-            @Override
             public void invoke(long window, int key,
                     int scancode, int action, int mods) {
                 if (key == GLFW_KEY_ESCAPE && action == GLFW_RELEASE)
@@ -70,7 +68,6 @@ public class LwjglDemo {
         });
         glfwSetFramebufferSizeCallback(window,
                 fbCallback = new GLFWFramebufferSizeCallback() {
-            @Override
             public void invoke(long window, int w, int h) {
                 if (w > 0 && h > 0) {
                     width = w;
@@ -93,32 +90,32 @@ public class LwjglDemo {
 
     void renderCube() {
         glBegin(GL_QUADS);
-        glColor3f(   1.0f,  1.0f,  0.0f );
+        glColor3f(   0.0f,  0.0f,  0.2f );
         glVertex3f(  0.5f, -0.5f, -0.5f );
-        glVertex3f(  0.5f,  0.5f, -0.5f );
-        glVertex3f( -0.5f,  0.5f, -0.5f );
         glVertex3f( -0.5f, -0.5f, -0.5f );
-        glColor3f(   0.0f,  1.0f,  1.0f );
-        glVertex3f(  0.5f, -0.5f,  0.5f );
-        glVertex3f(  0.5f,  0.5f,  0.5f );
-        glVertex3f( -0.5f,  0.5f,  0.5f );
-        glVertex3f( -0.5f, -0.5f,  0.5f );
-        glColor3f(   1.0f,  0.0f,  1.0f );
-        glVertex3f(  0.5f, -0.5f, -0.5f );
-        glVertex3f(  0.5f,  0.5f, -0.5f );
-        glVertex3f(  0.5f,  0.5f,  0.5f );
-        glVertex3f(  0.5f, -0.5f,  0.5f );
-        glColor3f(   0.0f,  1.0f,  0.0f );
-        glVertex3f( -0.5f, -0.5f,  0.5f );
-        glVertex3f( -0.5f,  0.5f,  0.5f );
         glVertex3f( -0.5f,  0.5f, -0.5f );
-        glVertex3f( -0.5f, -0.5f, -0.5f );
+        glVertex3f(  0.5f,  0.5f, -0.5f );
         glColor3f(   0.0f,  0.0f,  1.0f );
+        glVertex3f(  0.5f, -0.5f,  0.5f );
+        glVertex3f(  0.5f,  0.5f,  0.5f );
+        glVertex3f( -0.5f,  0.5f,  0.5f );
+        glVertex3f( -0.5f, -0.5f,  0.5f );
+        glColor3f(   1.0f,  0.0f,  0.0f );
+        glVertex3f(  0.5f, -0.5f, -0.5f );
+        glVertex3f(  0.5f,  0.5f, -0.5f );
+        glVertex3f(  0.5f,  0.5f,  0.5f );
+        glVertex3f(  0.5f, -0.5f,  0.5f );
+        glColor3f(   0.2f,  0.0f,  0.0f );
+        glVertex3f( -0.5f, -0.5f,  0.5f );
+        glVertex3f( -0.5f,  0.5f,  0.5f );
+        glVertex3f( -0.5f,  0.5f, -0.5f );
+        glVertex3f( -0.5f, -0.5f, -0.5f );
+        glColor3f(   0.0f,  1.0f,  0.0f );
         glVertex3f(  0.5f,  0.5f,  0.5f );
         glVertex3f(  0.5f,  0.5f, -0.5f );
         glVertex3f( -0.5f,  0.5f, -0.5f );
         glVertex3f( -0.5f,  0.5f,  0.5f );
-        glColor3f(   1.0f,  0.0f,  0.0f );
+        glColor3f(   0.0f,  0.2f,  0.0f );
         glVertex3f(  0.5f, -0.5f, -0.5f );
         glVertex3f(  0.5f, -0.5f,  0.5f );
         glVertex3f( -0.5f, -0.5f,  0.5f );
@@ -127,7 +124,7 @@ public class LwjglDemo {
     }
 
     void loop() {
-        GLContext.createFromCurrent();
+        GL.createCapabilities();
 
         // Set the clear color
         glClearColor(0.6f, 0.7f, 0.8f, 1.0f);
@@ -137,7 +134,7 @@ public class LwjglDemo {
         // Remember the current time.
         long firstTime = System.nanoTime();
 
-        while ( glfwWindowShouldClose(window) == GL_FALSE ) {
+        while (glfwWindowShouldClose(window) == GL_FALSE) {
             // Build time difference between this and first time. 
             long thisTime = System.nanoTime();
             float diff = (thisTime - firstTime) / 1E9f;
