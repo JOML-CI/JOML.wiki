@@ -43,7 +43,8 @@ public class LwjglDemo {
     }
 
     void init() {
-        glfwSetErrorCallback(errorCallback = GLFWErrorCallback.createPrint(System.err));
+        glfwSetErrorCallback(errorCallback =
+              GLFWErrorCallback.createPrint(System.err));
         if (glfwInit() != GL_TRUE)
             throw new IllegalStateException("Unable to initialize GLFW");
 
