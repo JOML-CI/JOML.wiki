@@ -9,7 +9,7 @@ JOML is deployed to Maven Central. In order to use JOML with Maven, add the foll
 <dependency>
   <groupId>org.joml</groupId>
   <artifactId>joml</artifactId>
-  <version>1.6.5</version>
+  <version>1.6.6</version>
 </dependency>
 ```
 
@@ -25,7 +25,7 @@ You can also use the latest snapshot release, which is deployed on oss.sonatype.
   </repository>
 </repositories>
 ```
-Now, you can use a SNAPSHOT version, such as `1.6.6-SNAPSHOT` in the version tag of your JOML dependency.
+Now, you can use a SNAPSHOT version, such as `1.6.7-SNAPSHOT` in the version tag of your JOML dependency.
 
 ## Gradle Setup
 
@@ -37,7 +37,7 @@ repositories {
     url "https://oss.sonatype.org/content/repositories/snapshots/"
   }
 }
-project.ext.jomlVersion = "1.6.5"
+project.ext.jomlVersion = "1.6.6"
 dependencies {
   compile "org.joml:joml:${jomlVersion}"
 }
