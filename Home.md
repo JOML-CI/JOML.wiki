@@ -4,7 +4,7 @@ Here you will find links to other pages explaining more aspects about JOML, incl
 
 ## Maven Setup
 
-JOML is deployed to Maven Central. In order to use JOML with Maven, add the following as child to the `<dependencies>` element in your pom.xml:
+JOML is deployed to [Maven Central](https://repo.maven.apache.org/maven2/org/joml/joml/). In order to use JOML with Maven, add the following as child to the `<dependencies>` element in your pom.xml:
 ```xml
 <dependency>
   <groupId>org.joml</groupId>
@@ -13,7 +13,7 @@ JOML is deployed to Maven Central. In order to use JOML with Maven, add the foll
 </dependency>
 ```
 
-You can also use the latest snapshot release, which is deployed on oss.sonatype.org. For this, you have to add a repository declaration:
+You can also use the latest snapshot release, which is deployed on [oss.sonatype.org](https://oss.sonatype.org/content/repositories/snapshots/org/joml/). For this, you have to add a repository declaration:
 ```xml
 <repositories>
   <repository>
