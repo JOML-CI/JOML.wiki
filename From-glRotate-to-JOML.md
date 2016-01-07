@@ -44,7 +44,7 @@ FloatBuffer fb = <16 floats>;
 MatrixStack p = new MatrixStack(1); // stack-depth = 1
 MatrixStack m = new MatrixStack(2); // stack-depth = 2
 p.loadIdentity();
-p.perspective(45.0f, 1.0f, 0.01f, 100.0f).get(fb);
+p.perspective((float) Math.toRadians(45), 1.0f, 0.01f, 100.0f).get(fb);
 glUniformMatrix4fv(projectionMatrix, false, fb);
 m.loadIdentity();
 m.lookAt(0.0f, 2.0f, 5.0f,
