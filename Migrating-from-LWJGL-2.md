@@ -48,7 +48,7 @@ So, they work just like the other transformation methods rotate(), scale() and t
 Therefore, you need to fill a FloatBuffer and use glLoadMatrixf() if you want to upload the matrix to OpenGL:
 ```Java
 Matrix4f m = new Matrix4f();
-m.perspective(45.0f, (float)width/height, 0.1f, 100.0f);
+m.perspective((float) Math.toRadians(45), (float)width/height, 0.1f, 100.0f);
 FloatBuffer fb = BufferUtils.createFloatBuffer(16);
 m.get(fb);
 glMatrixMode(GL_PROJECTION);
