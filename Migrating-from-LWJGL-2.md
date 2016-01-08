@@ -57,14 +57,14 @@ glLoadMatrixf(fb);
 
 The following table contains the differences between LWJGL 2's GLU class and JOML's Matrix4f class:
 
-| LWJGL 2         | JOML              |
-| --------------- |-------------------|
-| gluPerspective  | perspective       |
-| gluLookAt       | lookAt            |
-| gluProject      | project           |
-| gluUnProject    | unproject         |
-| gluOrtho2D      | ortho2D           |
-| gluPickMatrix   | N/A               |
+| LWJGL 2         | JOML              | Differences                               |
+| --------------- |-------------------|-------------------------------------------|
+| gluPerspective  | perspective       | In JOML the fov angle is given in radians |
+| gluLookAt       | lookAt            |                                           |
+| gluProject      | project           |                                           |
+| gluUnProject    | unproject         |                                           |
+| gluOrtho2D      | ortho2D           |                                           |
+| gluPickMatrix   | N/A               |                                           |
 
 The methods _project()_ and _unproject()_ come in two versions:
 - as instance method for un/projecting from the Matrix4f on which the method is invoked, which is expected to contain the projection matrix (including any view or model transformations)
