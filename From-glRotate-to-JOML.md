@@ -50,7 +50,7 @@ m.identity();
 m.lookAt(0.0f, 2.0f, 5.0f,
          0.0f, 0.0f, 0.0f,
          0.0f, 1.0f, 0.0f);
-m.rotate(45.0f, 0.0f, 0.0f, 1.0f);
+m.rotate((float)Math.toRadians(45.0f), 0.0f, 0.0f, 1.0f);
 m.translate(1.0f, 0.0f, 0.0f).get(fb);
 glUniformMatrix4fv(modelviewMatrix, false, fb);
 ...draw call...
