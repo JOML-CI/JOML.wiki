@@ -92,6 +92,7 @@ void frame() {
     .setPerspective(...)
     .lookAt(...)
     .translate(...).rotate(...).scale(...);
+  Matrix4f inv = new Matrix4f(m).invert();
   // Upload to OpenGL
   ...
 }
@@ -100,11 +101,14 @@ void frame() {
 Right:
 ```Java
 Matrix4f m = new Matrix4f();
+Matrix4f inv = new Matrix4f();
 
 void frame() {
   m.setPerspective(...)
    .lookAt(...)
-   .translate(...).rotate(...).scale(...);
+   .translate(...).rotate(...).scale(...)
+   .invert(inv); // <- invert into 'inv'
+  ...
 }
 ```
 
