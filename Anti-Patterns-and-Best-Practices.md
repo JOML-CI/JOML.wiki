@@ -2,7 +2,7 @@ This page contains common sub-optimal usage patterns which have been observed in
 
 ### Use special-purpose transformations instead of mul()
 
-Instead of using multiple Matrix4f classes to represent different transformations and multiplying them together via the generic matrix multiplication method `Matrix4f.mul()`, the special-purpose transformation methods should be used:
+Instead of using multiple Matrix4f instances to represent different transformations and multiplying them together via the generic matrix multiplication method `Matrix4f.mul()`, the special-purpose transformation methods should be used:
 
 Wrong:
 ```Java
