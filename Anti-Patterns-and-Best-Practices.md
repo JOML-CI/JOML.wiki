@@ -1,4 +1,4 @@
-This page will contain common sub-optimal usage patterns which have been observed in various projects and forum posts using JOML. The items enumerated here should serve as a best practice approach when working with JOML and should be considered when striving of the best possible application runtime performance.
+This page contains common sub-optimal usage patterns which have been observed in various projects and forum posts using JOML. The items enumerated here should serve as a best practice approach when working with JOML and should be considered when striving of the best possible application runtime performance.
 
 ### Use special-purpose transformations instead of mul()
 
