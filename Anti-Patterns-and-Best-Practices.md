@@ -67,7 +67,7 @@ proj.mulPerspectiveAffine(view, viewProjection); // <- multiplication into 'view
 ```
 The reason is that `Matrix4f.lookAt()` cannot assume any special properties of the matrix it applies a lookAt-transformation to. Just like every other special-case transformation method (translate, rotate, scale, ...), also `lookAt()` will assume that the left-hand/`this` matrix contains any values possible.
 
-For the very frequent use-case of applying a translation, rotation and scaling, for this very reason there exists the method `Matrix4f.translationRotateScale()` which is alot faster than the semantically equivalent form `translation(...).rotate(...).scale(...)`.
+For the very frequent use-case of applying a translation, rotation and scaling, for this very reason there exists the method `Matrix4f.translationRotateScale()` which is alot faster (about 8x) than the semantically equivalent form `translation(...).rotate(...).scale(...)`.
 
 In any case, it is always preferable to actually measure the performance with dedicated benchmarking tools, such as [JMH](http://openjdk.java.net/projects/code-tools/jmh/).
 
