@@ -47,6 +47,8 @@ The following special-purpose matrix multiplication methods exist in Matrix4f:
 - `mulPerspectiveAffine()`
 - `mulOrthoAffine()`
 
+Make sure to read their JavaDocs to know exactly when any of these methods applies.
+
 ### Use non-post-multiplying methods when initializing a matrix
 
 There are recurring cases when building a perspective projection matrix to use the `Matrix4f.perspective()` method.
@@ -76,6 +78,8 @@ Just like the special-case matrix multiplication methods, there are also a numbe
 - `invertFrustum()`
 - `invertOrtho()`
 - `invertPerspectiveView()`
+
+Make sure to read their JavaDocs to know exactly when any of these methods applies.
 
 ### Favor destination arguments over allocating new objects
 
