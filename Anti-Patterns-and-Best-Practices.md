@@ -1,0 +1,107 @@
+This page will contain common sub-optimal usage patterns which have been observed in various projects and forum posts using JOML. The items enumerated here should serve as a best practice approach when working with JOML and should be considered when striving of the best possible application runtime performance.
+
+### Use special-purpose transformations instead of mul()
+
+Instead of using multiple Matrix4f classes to represent different transformations and multiplying them together via the generic matrix multiplication method `Matrix4f.mul()`, the special-purpose transformation methods should be used:
+
+Wrong:
+```Java
+Matrix4f translation = new Matrix4f().translate(1, 2, 3);
+Matrix4f rotation = new Matrix4f().rotateX((float) Math.toRadians(90));
+Matrix4f scale = new Matrix4f().scale(2.0f);
+Matrix4f result = new Matrix4f(translation).mul(rotation).mul(scale);
+```
+
+Right:
+```Java
+Matrix4f result = new Matrix4f()
+  .translate(1, 2, 3)
+  .rotateX((float) Math.toRadians(90))
+  .scale(2.0f);
+```
+Apart from being easier on the eyes, this is also a big performance improvement.
+Firstly, only a single Matrix4f is allocated. Secondly the used transformation methods `translate`, `rotateX` and `scale` all perform an optimized matrix multiplication internally to apply their transformations to `this`, and therefore the general purpose `mul` method need not be used.
+
+### Use the best-fitting multiplication possible
+
+This goes in hand with the above item. When you cannot directly apply a specific transformation such as translation or rotation to a matrix, but must actually multiply two matrices, you should still consider whether a matrix multiplication other than `mul()` applies.
+There are numerous special-case multiplication methods (beginning with `mul...()`) that assume certain properties about the matrices being multiplied. For example whenever you are dealing with affine matrices (which is the case for all affine transformations, like translation, rotation and scaling) you can use `mulAffine()`.
+
+Wrong:
+```Java
+Matrix4f viewMatrix = ...; // <- matrix built with translate/rotate/scale or lookAt
+Matrix4f modelMatrix = ...; // <- some other affine matrix
+Matrix4f result = new Matrix4f(viewMatrix).mul(modelMatrix);
+```
+
+Right:
+```Java
+Matrix4f viewMatrix = ...; // <- matrix built with translate/rotate/scale or lookAt
+Matrix4f modelMatrix = ...; // <- some other affine matrix
+Matrix4f result = new Matrix4f(viewMatrix).mulAffine(modelMatrix);
+```
+
+The following special-purpose matrix multiplication methods exist in Matrix4f:
+- `mulAffine()`
+- `mulAffineR()`
+- `mulPerspectiveAffine()`
+- `mulOrthoAffine()`
+
+### Use non-post-multiplying methods when initializing a matrix
+
+There are recurring cases when building a perspective projection matrix to use the `Matrix4f.perspective()` method.
+
+Wrong:
+```Java
+Matrix4f proj = new Matrix4f().perspective(...);
+```
+
+Just like the affine tranformation methods mentioned above, `perspective()` also performs a post-multiplication. This can be avoided by instead using `Matrix4f.setPerspective(...)`.
+
+Right:
+```Java
+Matrix4f proj = new Matrix4f().setPerspective(...);
+```
+
+The same goes for `ortho()`, `ortho2D()`, `orthoSymmetric()`, `frustum()`. They all have corresponding non-multiplying `set...()` methods that are cheaper.
+
+### Use special-case matrix inversion methods
+
+Just like the special-case matrix multiplication methods, there are also a number of matrix inversion methods that should be used over the general but costly `Matrix4f.invert()` method:
+- `invertAffine()`
+- `invertAffineUnitScale()` / `invertLookAt()`
+- `invertPerspective()`
+- `invertFrustum()`
+- `invertOrtho()`
+- `invertPerspectiveView()`
+
+### Favor destination arguments over allocating new objects
+
+Even though Escape Analysis does a great job in modern JVMs, there is always the potential that it will not eliminate allocations in the hot path of your application. JOML supports and encourages a completely allocation-free programming style where every method supports a _destination_ argument which will receive the computation result.
+
+Wrong:
+```Java
+void frame() {
+  Matrix4f m = new Matrix4f()
+    .setPerspective(...)
+    .lookAt(...)
+    .translate(...).rotate(...).scale(...);
+  // Upload to OpenGL
+  ...
+}
+```
+
+Right:
+```Java
+Matrix4f m = new Matrix4f();
+
+void frame() {
+  m.setPerspective(...)
+   .lookAt(...)
+   .translate(...).rotate(...).scale(...);
+}
+```
+
+### new Matrix4f() is already identity()
+
+Calling `Matrix4f.identity()` on a newly instantiated `Matrix4f` object is unnecessary. The no-args constructor of `Matrix4f` will always initialize the matrix to identity. Calling `identity()` explicitly has however no performance impact.
