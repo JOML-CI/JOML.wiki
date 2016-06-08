@@ -65,7 +65,7 @@ Right:
 Matrix4f proj = new Matrix4f().setPerspective(...);
 ```
 
-The same goes for `ortho()`, `ortho2D()`, `orthoSymmetric()`, `frustum()`. They all have corresponding non-multiplying `set...()` methods that are cheaper.
+The same goes for `ortho()`, `ortho2D()`, `orthoSymmetric()`, `frustum()` and `lookAt()`. They all have corresponding non-multiplying `set...()` methods that are cheaper.
 An exception to this naming scheme are the affine transformation methods `translate()`, `rotate...()` and `scale()`. Their _setter_ methods are called `translation()`, `rotation...()` and `scaling()`.
 The reason for this is that `setTranslation()` only updates the translation part of the matrix and does not set the whole matrix to a sole translation.
 
