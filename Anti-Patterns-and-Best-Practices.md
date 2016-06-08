@@ -49,6 +49,23 @@ The following special-purpose matrix multiplication methods exist in Matrix4f:
 
 Make sure to read their JavaDocs to know exactly when any of these methods applies.
 
+### Know the cost of things
+
+One noteworthy example of the above mentioned multiplication methods is `mulPerspectiveAffine()`. This method performs a matrix multiplication by assuming that `this` is a perspective projection matrix and the argument being an affine transformation matrix.
+This is a very typical scenario when you build a view-projection matrix. Typically, the method `perspective()` or `setPerspective()` would be used to build the perspective projection matrix and any following affine transformation, such as `lookAt()`, to apply the view transformation, like in the following example:
+```Java
+Matrix4f viewProjection = new Matrix4f()
+  .setPerspective(...)
+  .lookAt(...);
+```
+The above is perfectly fine, but when it comes to bare arithmetic performance, then in this case it is actually faster to do the following:
+```Java
+Matrix4f proj = new Matrix4f().setPerspective(...);
+Matrix4f view = new Matrix4f().setLookAt(...);
+Matrix4f viewProjection = new Matrix4f();
+proj.mulPerspectiveAffine(modelView, mvp); // <- special-case multiplication into 'mvp'
+```
+
 ### Use non-post-multiplying methods when initializing a matrix
 
 There are recurring cases when building a perspective projection matrix to use the `Matrix4f.perspective()` method.
