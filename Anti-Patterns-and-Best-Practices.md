@@ -65,6 +65,7 @@ Matrix4f view = new Matrix4f().setLookAt(...);
 Matrix4f viewProjection = new Matrix4f();
 proj.mulPerspectiveAffine(modelView, mvp); // <- special-case multiplication into 'mvp'
 ```
+In any case, it is always preferable to actually measure the performance with dedicated benchmarking tools, such as [JMH](http://openjdk.java.net/projects/code-tools/jmh/).
 
 ### Use non-post-multiplying methods when initializing a matrix
 
