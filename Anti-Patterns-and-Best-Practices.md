@@ -1,3 +1,7 @@
+***
+**Notice: This article applies to the 1.8.0 release of JOML only. The next 1.8.1 release will contain performance improvements that will render some advices here wrong.**
+***
+
 This page contains sub-optimal usage patterns which have been observed in various projects and forum posts using JOML. The items enumerated here should serve as best practice approaches when working with JOML and should be considered when striving for the best possible application runtime performance.
 
 ### Use special-purpose transformations instead of mul()
