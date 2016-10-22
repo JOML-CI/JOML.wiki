@@ -8,7 +8,7 @@ JOML provides some configuration via JVM System Properties to change the behavio
 | joml.fastmath | Whether fast approximations of some java.lang.Math operations should be used, most notably sin/cos. See the JavaDoc of the class [org.joml.Math](http://joml-ci.github.io/JOML/apidocs/org/joml/Math.html) for more information. | true (implicit), false | false |
 | joml.sinLookup | If joml.fastmath is used, then this controls whether to use a lookup table implementation of the sin/cos approximation. If false, then an arithmetic approximation is used. See the JavaDoc of the class [org.joml.Math](http://joml-ci.github.io/JOML/apidocs/org/joml/Math.html) for more information. | true (implicit), false | false |
 | joml.sinLookup.bits | If joml.sinLookup is used, then this controls the size of the lookup table. Lower values reduce the table size but lead to less accurate approximations. | integer | 14 |
-| joml.noproxy | When calling `toImmutable()` on instances whose classes support immutable views, the call will not create a new delegating proxy instance but just return `this`. This setting is recommended in production code which makes use of enforced immutability via `toImmutable()`. | true (implicit), false | false |
+| joml.noproxy | When calling `toImmutable()` on instances whose classes support immutable views, the call will not create a new delegating proxy instance but just return `this`. Enabling this setting is recommended when deploying production code which makes use of enforced immutability via `toImmutable()` in order to avoid the allocation cost and the additional indirection/delegation. | true (implicit), false | false |
 
 ## Examples
 
