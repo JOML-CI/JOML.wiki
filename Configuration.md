@@ -4,6 +4,7 @@ JOML provides some configuration via JVM System Properties to change the behavio
 
 | Property      | Description   | Values  | Default |
 | ------------- |---------------| --------|---------|
+| joml.debug    | Performs checks that impact performance but don't crash the JVM, such as checking whether only _direct_ NIO Buffers are used when 'joml.nounsafe' is not set and sun.misc.Unsafe is available. | true (implicit), false | false |
 | joml.nounsafe | Whether _not_ to use sun.misc.Unsafe to accelerate memory copy operations, even if it is available. | true (implicit), false | false |
 | joml.fastmath | Whether fast approximations of some java.lang.Math operations should be used, most notably sin/cos. See the JavaDoc of the class [org.joml.Math](http://joml-ci.github.io/JOML/apidocs/org/joml/Math.html) for more information. | true (implicit), false | false |
 | joml.sinLookup | If joml.fastmath is used, then this controls whether to use a lookup table implementation of the sin/cos approximation. If false, then an arithmetic approximation is used. See the JavaDoc of the class [org.joml.Math](http://joml-ci.github.io/JOML/apidocs/org/joml/Math.html) for more information. | true (implicit), false | false |
