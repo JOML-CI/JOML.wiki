@@ -11,7 +11,7 @@ In the following example, we will show you how to use JOML for that. First we wi
 Matrix4f m = new Matrix4f();
 m.translate(2.0f, 0.0f, 0.0f)
  .scale(0.5f)
- .rotate(90.0f, 0.0f, 1.0f, 0.0f);
+ .rotateY(Math.toRadians(90.0f));
 ```
 
 Using the matrix *m* you can now apply this specified transformation to any *Vector4f* vector you want:
@@ -53,7 +53,7 @@ m.get(fb);
 ```
 
 The *get* method will store the matrix values in the FloatBuffer in [column-major](http://en.wikipedia.org/wiki/Row-major_order) order, which is just the order that OpenGL expects the values to be in. Note that this *get* method does not modify the buffer position, so you would not need to rewind/flip it afterwards.
-You can now go ahead and use [*glUniformMatrix4fv*](http://javadoc.lwjgl.org/org/lwjgl/opengl/GL20.html#glUniformMatrix4fv(int,%20boolean,%20java.nio.FloatBuffer)) to upload that FloatBuffer into your uniform mat4:
+You can now go ahead and use [*glUniformMatrix4fv*](https://javadoc.lwjgl.org/org/lwjgl/opengl/GL20.html#glUniformMatrix4fv-int-boolean-java.nio.FloatBuffer-) to upload that FloatBuffer into your uniform mat4:
 
 ```Java
 glUseProgram(theProgram);
