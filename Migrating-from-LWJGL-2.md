@@ -64,7 +64,7 @@ The following table contains the differences between LWJGL 2's GLU class and JOM
 | gluProject      | project           |                                           |
 | gluUnProject    | unproject         |                                           |
 | gluOrtho2D      | ortho2D           |                                           |
-| gluPickMatrix   | N/A               |                                           |
+| gluPickMatrix   | pick              |                                           |
 
 The methods _project()_ and _unproject()_ come in two versions:
 - as instance method for un/projecting from the Matrix4f on which the method is invoked, which is expected to contain the projection matrix (including any view or model transformations)
