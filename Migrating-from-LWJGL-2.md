@@ -4,11 +4,8 @@ So if you are using LWJGL 2 and especially its "util" jar with the classes in th
 Vector and Matrix operations
 ----------------------------
 
-JOML uses a very similar design compared to LWJGL 2's util vecmath classes. All operations on vectors and matrices come in the two known fashions:
-- as instance methods operating on the object itself and changing its value
-- as static methods accepting the source object and the destination object which will hold the result
-
-The methods _rotate()_, _translate()_ and _scale()_ also do post-multiplication of their respective transformations with the current matrix values.
+JOML uses a very similar design compared to LWJGL 2's util vecmath classes, by providing instance methods writing the result back into the same object, and instance methods accepting a destination parameter.
+Also, methods such as _rotate()_, _translate()_ and _scale()_ also do post-multiplication of their respective transformations with the current matrix values.
 
 One important difference is the handling of NIO FloatBuffers when getting values from or writing values into a FloatBuffer. In LWJGL 2 the position of the FloatBuffer will be incremented by load and store operations.
 In JOML the position _will not_ be changed!
@@ -50,9 +47,8 @@ Therefore, you need to fill a FloatBuffer and use glLoadMatrixf() if you want to
 Matrix4f m = new Matrix4f();
 m.perspective((float) Math.toRadians(45), (float)width/height, 0.1f, 100.0f);
 FloatBuffer fb = BufferUtils.createFloatBuffer(16);
-m.get(fb);
 glMatrixMode(GL_PROJECTION);
-glLoadMatrixf(fb);
+glLoadMatrixf(fb.get(fb));
 ```
 
 The following table contains the differences between LWJGL 2's GLU class and JOML's Matrix4f class:
@@ -65,9 +61,3 @@ The following table contains the differences between LWJGL 2's GLU class and JOM
 | gluUnProject    | unproject         |                                           |
 | gluOrtho2D      | ortho2D           |                                           |
 | gluPickMatrix   | pick              |                                           |
-
-The methods _project()_ and _unproject()_ come in two versions:
-- as instance method for un/projecting from the Matrix4f on which the method is invoked, which is expected to contain the projection matrix (including any view or model transformations)
-- a static method for un/projecting from two given _proj_ and _view_ matrices. These latter arguments are effectively the swapped _modelMatrix_ and _projMatrix_ parameters from LWJGL 2's _GLU.gluUnproject()_, to better reflect the interface of the native GLU function
-
-To stay allocation-free and perform the necessary matrix inversion without altering any original source matrix, _unproject()_ takes an additional Matrix4f parameter, which will hold the inverse of the input matrices when the method returns.
