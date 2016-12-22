@@ -5,7 +5,7 @@ Vector and Matrix operations
 ----------------------------
 
 JOML uses a very similar design compared to LWJGL 2's util vecmath classes, by providing instance methods writing the result back into the same object, and instance methods accepting a destination parameter.
-Also, methods such as _rotate()_, _translate()_ and _scale()_ also do post-multiplication of their respective transformations with the current matrix values.
+Also, methods such as _rotate()_, _translate()_ and _scale()_ do post-multiplication of their respective transformations with the current matrix values.
 
 One important difference is the handling of NIO FloatBuffers when getting values from or writing values into a FloatBuffer. In LWJGL 2 the position of the FloatBuffer will be incremented by load and store operations.
 In JOML the position _will not_ be changed!
