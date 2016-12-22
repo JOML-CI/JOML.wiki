@@ -10,7 +10,7 @@ Also, methods such as _rotate()_, _translate()_ and _scale()_ post-multiply thei
 One important difference is the handling of NIO FloatBuffers when getting values from or writing values into a FloatBuffer. In LWJGL 2 the position of the FloatBuffer will be incremented by load and store operations.
 In JOML the position _will not_ be changed!
 
-Some Matrix4f operations have different names or do not exist (currently) in JOML, though, and these are listed in the following table:
+Some Matrix4f operations have different names or do not exist (currently) in JOML. These are listed in the following table:
 
 | LWJGL 2         | JOML              | Alternative in JOML  |
 | --------------- |-------------------|----------------------|
@@ -18,7 +18,6 @@ Some Matrix4f operations have different names or do not exist (currently) in JOM
 | setZero         | zero              |                      |
 | load            | set               |                      |
 | store           | get               |                      |
-| determinant3x3  | determinant3x3    |                      |
 | loadTransposed  | N/A               |M.set(), M.transpose()|
 | storeTransposed | getTransposed     |                      |
 | store3f         | get3x3            |                      |
