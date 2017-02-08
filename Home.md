@@ -52,7 +52,7 @@ repositories {
     url "https://oss.sonatype.org/content/repositories/snapshots/"
   }
 }
-project.ext.jomlVersion = "1.9.1-SNAPSHOT"
+project.ext.jomlVersion = "1.9.3-SNAPSHOT"
 dependencies {
   compile "org.joml:joml-android:${jomlVersion}"
 }
