@@ -29,7 +29,7 @@ Now, you can use a SNAPSHOT version, such as `1.9.3-SNAPSHOT` in the version tag
 
 ## Gradle Setup for Desktop
 
-In order to use JOML (either release or snapshot version) with your Gradle build, please add the following to your gradle buildscript:
+In order to use JOML (either release or snapshot version) with your Gradle build, please add the following to your buildscript:
 ```gradle
 repositories {
   mavenCentral()
@@ -45,7 +45,7 @@ dependencies {
 
 ## Gradle Setup for Android
 
-In order to use JOML with your Gradle build for Android, please add the following to your gradle buildscript:
+In order to use JOML with your Gradle build for Android, please add the following to your buildscript:
 ```gradle
 repositories {
   maven {
@@ -60,7 +60,7 @@ dependencies {
 
 ## Gradle Setup for GWT
 
-In order to use JOML in your Google Web Toolkit (GWT) Gradle build, please add the following to your gradle buildscript:
+In order to use JOML in your Google Web Toolkit (GWT) Gradle build, please add the following to your buildscript:
 ```gradle
 repositories {
   maven {
