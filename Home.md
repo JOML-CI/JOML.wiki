@@ -57,3 +57,23 @@ dependencies {
   compile "org.joml:joml-android:${jomlVersion}"
 }
 ```
+
+## Gradle Setup for GWT
+
+In order to use JOML in your Google Web Toolkit (GWT) Gradle build, please add the following to your gradle buildscript:
+```gradle
+repositories {
+  maven {
+    url "https://oss.sonatype.org/content/repositories/snapshots/"
+  }
+}
+project.ext.jomlVersion = "1.9.3-SNAPSHOT"
+dependencies {
+  compile "org.joml:joml-gwt:${jomlVersion}"
+}
+```
+and add the following to your application module XML file:
+```XML
+  <!-- Add JOML -->
+  <inherits name="org.joml.JOML"/>
+```
