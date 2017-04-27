@@ -50,11 +50,11 @@ public class Java2dExample extends JFrame {
         Rectangle b = this.getBounds();
         Matrix3x2f m = new Matrix3x2f()
             .scale(b.width, -b.height) // [0..+1, -1..0] -> [0..w, h..0]
-            .scale(0.5f) // <- [0..+2, -2..0] -> [0..+1, -1..0]
-            .translate(1, -1); // <- [-1..+1] -> [0..+2, -2..0]
-        loadMatrix(m, g2); // <- load matrix in 'g2'
+            .scale(0.5f) // [0..+2, -2..0] -> [0..+1, -1..0]
+            .translate(1, -1); // [-1..+1] -> [0..+2, -2..0]
+        loadMatrix(m, g2); // load matrix in 'g2'
         Line2D line = new Line2D.Float(-1, -1, +1, +1);
-        g2.setStroke(new BasicStroke(0.02f)); // <- in world units
+        g2.setStroke(new BasicStroke(0.02f)); // width in world units
         g2.draw(line);
       }
     });
