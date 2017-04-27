@@ -35,7 +35,7 @@ public class Java2dExample extends JFrame {
   private static final AffineTransform T = new AffineTransform();
 
   private static void loadMatrix(Matrix3x2f m, Graphics2D g) {
-    T.setTransform(m.m00(), m.m01(), m.m10(), m.m11(), m.m20(), m.m21());
+    T.setTransform(m.m00, m.m01, m.m10, m.m11, m.m20, m.m21);
     g.setTransform(T);
   }
 
@@ -49,8 +49,9 @@ public class Java2dExample extends JFrame {
         Graphics2D g2 = (Graphics2D) g;
         Rectangle b = this.getBounds();
         Matrix3x2f m = new Matrix3x2f()
-            .scale(b.width * 0.5f, b.height * 0.5f)
-            .translate(1, 1);
+            .scale(b.width, -b.height) // [0..+1, -1..0] -> [0..w, h..0]
+            .scale(0.5f) // <- [0..+2, -2..0] -> [0..+1, -1..0]
+            .translate(1, -1); // <- [-1..+1] -> [0..+2, -2..0]
         loadMatrix(m, g2); // <- load matrix in 'g2'
         Line2D line = new Line2D.Float(-1, -1, +1, +1);
         g2.setStroke(new BasicStroke(0.02f)); // <- in world units
@@ -66,5 +67,4 @@ public class Java2dExample extends JFrame {
     new Java2dExample();
   }
 }
-
 ```
