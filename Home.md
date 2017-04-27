@@ -63,9 +63,7 @@ dependencies {
 In order to use JOML in your Google Web Toolkit (GWT) Gradle build, please add the following to your buildscript:
 ```gradle
 repositories {
-  maven {
-    url "https://oss.sonatype.org/content/repositories/snapshots/"
-  }
+  mavenCentral()
 }
 project.ext.jomlVersion = "1.9.3"
 dependencies {
