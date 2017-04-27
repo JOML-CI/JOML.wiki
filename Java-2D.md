@@ -48,7 +48,9 @@ public class Java2dExample extends JFrame {
       public void paint(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;
         Rectangle b = this.getBounds();
-        Matrix3x2f m = new Matrix3x2f().scale(b.width * 0.5f, b.height * 0.5f).translate(1, 1);
+        Matrix3x2f m = new Matrix3x2f()
+            .scale(b.width * 0.5f, b.height * 0.5f)
+            .translate(1, 1);
         loadMatrix(m, g2); // <- load matrix in 'g2'
         Line2D line = new Line2D.Float(-1, -1, +1, +1);
         g2.setStroke(new BasicStroke(0.02f)); // <- in world units
@@ -64,4 +66,5 @@ public class Java2dExample extends JFrame {
     new Java2dExample();
   }
 }
+
 ```
