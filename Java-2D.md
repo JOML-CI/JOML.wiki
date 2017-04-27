@@ -14,3 +14,55 @@ AffineTransform t = ...; // <- any Java 2D AffineTransform
 t.setTransform(m.m00, m.m01, m.m10, m.m11, m.m20, m.m21);
 ```
 *(Note: The AffineTransform class uses a different order for the row and column indices of a matrix element. Here, the row index comes first, and then the column index)*
+
+# Example
+
+The following example emulates OpenGL's Clip Space, or in 2D equally the Normalized Device Coordinate space, by creating a JOML Matrix3x2f instance which transforms input coordinates within [-1..+1] into Java 2D's default window coordinates/pixel space.
+
+```Java
+import java.awt.BasicStroke;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
+import java.awt.geom.AffineTransform;
+import java.awt.geom.Line2D;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import org.joml.Matrix3x2f;
+
+public class Java2dExample extends JFrame {
+	private static final AffineTransform T = new AffineTransform();
+
+	private static void loadMatrix(Matrix3x2f m, Graphics2D g) {
+		T.setTransform(m.m00(), m.m01(), m.m10(), m.m11(), m.m20(), m.m21());
+		g.setTransform(T);
+	}
+
+	public Java2dExample() {
+		getContentPane().add(new JPanel() {
+			{
+				setPreferredSize(new Dimension(500, 500));
+			}
+			public void paint(Graphics g) {
+				Graphics2D g2 = (Graphics2D) g;
+				Rectangle b = this.getBounds();
+				Matrix3x2f m = new Matrix3x2f()
+						.scale(b.width * 0.5f, b.height * 0.5f)
+						.translate(1, 1);
+				loadMatrix(m, g2); // <- load JOML matrix into 'g2'
+				Line2D line = new Line2D.Float(-1, -1, +1, +1);
+				g2.setStroke(new BasicStroke(0.02f)); // <- in world units
+				g2.draw(line);
+			}
+		});
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		pack();
+		setVisible(true);
+	}
+
+	public static void main(String arg[]) {
+		new Java2dExample();
+	}
+}
+```
