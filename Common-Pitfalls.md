@@ -50,6 +50,15 @@ if (shouldMoveDown)
 This prevents `forward` and `up` from being modified. Here, the result will be written to a temporary `tmp` vector which will also be the returned object of the `cross` and `mul` calls.
 Also, the reassignment of `position` in every line was superfluous, since the `add` and `sub` calls operate on `position` and return `position` (remember that method overloads that do not take a `dest` parameter will always modify _and_ return `this`).
 
+## Matrix element subscripts are *column* then *row*
+
+In the index subscripts of the matrix elements, that is, in the indices/numbers of m**00** throught m**33** (in a 4x4 matrix) when read from left to right, the first (leftmost) number means the **column** and the second (rightmost) number means the **row** of the matrix element.
+This is different to the notation used in most math books, but aligns better with the column-major memory layout of OpenGL, where a matrix is an array of columns (so the column index comes first), instead of an array of rows.
+
+When using the convention of matrix-vector multiplication `M * v` then `v` is a column vector and the first column of `M` is the column vector `(m00, m01, m02, m03)`.
+
+This is different to some other vector/matrix libraries, which treat the first element index as the row and the second as the column (while also using column-vectors and with it the `M * v` matrix-vector multiplication).
+
 ## Matrix memory layout is _column-major_
 
 When it comes to serializing matrix elements into a linear data structure such as an array or a NIO buffer, some matrix/vector math libraries use row-major memory layout and some other libraries use column-major layout. JOML uses the latter. This is also the memory layout expected by OpenGL.
