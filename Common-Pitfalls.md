@@ -55,9 +55,9 @@ Also, the reassignment of `position` in every line was superfluous, since the `a
 In the index subscripts of the matrix elements, that is, in the indices/numbers of m**00** throught m**33** (in a 4x4 matrix) when read from left to right, the first (leftmost) number means the **column** and the second (rightmost) number means the **row** of the matrix element.
 This is different to the notation used in most math books, but aligns better with the column-major memory layout of OpenGL, where a matrix is an array of columns (so the column index comes first), instead of an array of rows.
 
-When using the convention of matrix-vector multiplication `M * v` then `v` is a column vector and the first column of `M` is the column vector `(m00, m01, m02, m03)T`. Consequently, all vectors in JOML can be interpreted as column-vectors.
+When using the convention of matrix-vector multiplication _M * v_ then _v_ is a column vector and the first column of _M_ is the column vector _(m00, m01, m02, m03)<sup>T</sup>_. Consequently, all vectors in JOML can be interpreted as column-vectors.
 
-This is different to some other vector/matrix libraries, which treat the first element index as the row and the second as the column (while also using column-vectors and with it the `M * v` matrix-vector multiplication).
+This is different to some other vector/matrix libraries, which treat the first element index as the row and the second as the column (while also using column-vectors and with it the _M * v_ matrix-vector multiplication).
 
 ## Matrix memory layout is _column-major_
 
