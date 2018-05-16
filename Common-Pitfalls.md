@@ -74,3 +74,17 @@ Instead, use `false` as the `transpose` parameter argument:
 ```Java
 glMatrixUniform4fv(matrixLocation, false, matrix.get(arrayOrBuffer));
 ```
+
+## Methods taking a NIO Buffer _do not_ modify the Buffer position
+
+All methods in JOML taking a NIO Buffer, such as `Matrix4f.get(ByteBuffer)` or `Matrix4f.get(FloatBuffer)` _do not_ modify the buffer's position, limit or mark. That means the following code will not work as intended:
+```Java
+ByteBuffer buffer = ...;
+matrix.get(buffer);
+buffer.flip();
+glMatrixUniform4fv(matrixLocation, false, buffer);
+```
+This is to comply with the behaviour of all methods in the LWJGL API, which also never alter the buffer's position. Furthermore, because the call to `flip()` or `rewind()` on the Buffer can be omitted, this allows for a more concise syntax when filling a buffer with a matrix and using that Buffer in a further OpenGL call:
+```Java
+glMatrixUniform4fv(matrixLocation, false, matrix.get(buffer));
+```
