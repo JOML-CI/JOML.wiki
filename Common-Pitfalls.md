@@ -89,7 +89,7 @@ This is to comply with the behaviour of all methods in the LWJGL API, which also
 glMatrixUniform4fv(matrixLocation, false, matrix.get(buffer));
 ```
 
-### Use _direct_ NIO Buffers
+## Use _direct_ NIO Buffers
 
 The vector and matrix classes support writing to and reading their values from a `java.nio.ByteBuffer` (and typed views thereof). JOML makes the assumption that the only reason why a client would want to transfer JOML objects from/to a NIO Buffer is in order to communicate with lower-level APIs and native code, such as OpenGL when using an OpenGL wrapper/binding library like JOGL or LWJGL.
 
