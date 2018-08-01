@@ -33,11 +33,7 @@ The problem with the above code is that the `forward` and `up` vectors are being
 
 Instead use the overloads with explicit `dest` parameters like in following code:
 ```Java
-Vector3f forward = new Vector3f(...);
-Vector3f up = new Vector3f(...);
-Vector3f position = new Vector3f(0);
 Vector3f tmp = new Vector3f();
-float speed = 2.0f;
 if (shouldMoveRight)
   position.add(forward.cross(up, tmp).mul(speed));
 if (shouldMoveLeft)
