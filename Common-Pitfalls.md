@@ -46,6 +46,13 @@ if (shouldMoveDown)
 This prevents `forward` and `up` from being modified. Here, the result will be written to a temporary `tmp` vector which will also be the returned object of the `cross` and `mul` calls.
 Also, the reassignment of `position` in every line was superfluous, since the `add` and `sub` calls operate on `position` and return `position` (remember that method overloads that do not take a `dest` parameter will always modify _and_ return `this`).
 
+The above was demonstrated with vectors. The same applies to matrices as well:
+```Java
+Matrix4f proj = new Matrix4f().perspective(...);
+Matrix4f viewProj = proj.lookAt(...);
+```
+The above code is very likely not what was intended. The code creates a new `Matrix4f` instance and applies a perspective projection transformation to it. The result is then stored in the `proj` variable. So far so good. However, afterwards calling `lookAt(...)` on that matrix object will _not_ create a new `Matrix4f` instance with the lookAt transformation applied to it, but instead modifies the previous matrix stored in `proj`. At the end, both variables `proj` and `viewProj` reference the same object.
+
 ## Matrix element subscripts are *column* then *row*
 
 In the index subscripts of the matrix elements, that is, in the indices/numbers of m**00** throught m**33** (in a 4x4 matrix) when read from left to right, the first (leftmost) number means the **column** and the second (rightmost) number means the **row** of the matrix element.
