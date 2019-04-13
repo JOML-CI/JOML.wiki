@@ -9,7 +9,7 @@ JOML is deployed to [Maven Central](https://repo.maven.apache.org/maven2/org/jom
 <dependency>
   <groupId>org.joml</groupId>
   <artifactId>joml</artifactId>
-  <version>1.9.13</version>
+  <version>1.9.14</version>
 </dependency>
 ```
 
@@ -37,7 +37,7 @@ repositories {
     url "https://oss.sonatype.org/content/repositories/snapshots/"
   }
 }
-project.ext.jomlVersion = "1.9.13"
+project.ext.jomlVersion = "1.9.14"
 dependencies {
   compile "org.joml:joml:${jomlVersion}"
 }
@@ -65,7 +65,7 @@ In order to use JOML in your Google Web Toolkit (GWT) Gradle build, please add t
 repositories {
   mavenCentral()
 }
-project.ext.jomlVersion = "1.9.13"
+project.ext.jomlVersion = "1.9.14"
 dependencies {
   compile "org.joml:joml-gwt:${jomlVersion}"
 }
