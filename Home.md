@@ -65,7 +65,7 @@ In order to use JOML in your Google Web Toolkit (GWT) Gradle build, please add t
 repositories {
   mavenCentral()
 }
-project.ext.jomlVersion = "1.9.21"
+project.ext.jomlVersion = "1.9.22"
 dependencies {
   compile "org.joml:joml-gwt:${jomlVersion}"
 }
