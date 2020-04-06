@@ -9,7 +9,8 @@ JOML provides some configuration via JVM System Properties to change the behavio
 | joml.fastmath | Whether fast approximations of some java.lang.Math operations should be used, most notably sin/cos. See the JavaDoc of the class [org.joml.Math](http://joml-ci.github.io/JOML/apidocs/org/joml/Math.html) for more information. | true (implicit), false | false | |
 | joml.sinLookup | If joml.fastmath is used, then this controls whether to use a lookup table implementation of the sin/cos approximation. If false, then an arithmetic approximation is used. See the JavaDoc of the class [org.joml.Math](http://joml-ci.github.io/JOML/apidocs/org/joml/Math.html) for more information. | true (implicit), false | false | |
 | joml.sinLookup.bits | If joml.sinLookup is used, then this controls the size of the lookup table. Lower values reduce the table size but lead to less accurate approximations. | integer | 14 | |
-| joml.useMathFma | If enabled, java.lang.Math.fma() is used in most matrix/vector/quaternion methods. | integer | 14 | 1.9.24 |
+| joml.format | If disabled, then the default NumberFormat instance is used to format all numbers in toString() instead of scientific notation. | boolean | true | |
+| joml.useMathFma | If enabled, java.lang.Math.fma() is used in most matrix/vector/quaternion methods. | boolean | false | 1.9.24 |
 
 ## Examples
 
