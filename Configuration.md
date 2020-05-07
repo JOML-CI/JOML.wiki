@@ -12,6 +12,7 @@ JOML provides some configuration via JVM System Properties to change the behavio
 | joml.format | If disabled, then a default NumberFormat instance with English locale is used to format all numbers in toString() instead of scientific notation. | true (implicit), false | true | |
 | joml.format.decimals | If `joml.format` is enabled, then this determines the number of decimal digits in the scientific notation used to format all numbers in toString(). | integer | 3 | |
 | joml.useMathFma | If enabled, java.lang.Math.fma() is used in most matrix/vector/quaternion methods. | true (implicit), false | false | 1.9.24 |
+| joml.forceUnsafe | If enabled, the use of sun.misc.Unsafe is forced. If it is not supported, then operations that would use it throw `org.joml.ConfigurationException` | true (implicit), false | false | 1.9.25 |
 
 ## Examples
 
