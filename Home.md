@@ -39,7 +39,7 @@ repositories {
 }
 project.ext.jomlVersion = "1.10.2"
 dependencies {
-  compile "org.joml:joml:${jomlVersion}"
+  implementation "org.joml:joml:${jomlVersion}"
 }
 ```
 
@@ -54,7 +54,7 @@ repositories {
 }
 project.ext.jomlVersion = "1.9.3-SNAPSHOT"
 dependencies {
-  compile "org.joml:joml-android:${jomlVersion}"
+  implementation "org.joml:joml-android:${jomlVersion}"
 }
 ```
 
@@ -67,7 +67,7 @@ repositories {
 }
 project.ext.jomlVersion = "1.10.0"
 dependencies {
-  compile "org.joml:joml-gwt:${jomlVersion}"
+  implementation "org.joml:joml-gwt:${jomlVersion}"
 }
 ```
 and add the following to your application module XML file:
