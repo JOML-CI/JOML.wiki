@@ -18,7 +18,7 @@ Some Matrix4f operations have different names or do not exist (currently) in JOM
 | setZero         | zero              |                      |
 | load            | set               |                      |
 | store           | get               |                      |
-| loadTransposed  | N/A               |M.set(), M.transpose()|
+| loadTransposed  | setTransposed     |                      |
 | storeTransposed | getTransposed     |                      |
 | store3f         | get3x3            |                      |
 
