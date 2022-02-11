@@ -9,7 +9,7 @@ JOML is deployed to [Maven Central](https://repo.maven.apache.org/maven2/org/jom
 <dependency>
   <groupId>org.joml</groupId>
   <artifactId>joml</artifactId>
-  <version>1.10.3</version>
+  <version>1.10.4</version>
 </dependency>
 ```
 
@@ -37,7 +37,7 @@ repositories {
     url "https://oss.sonatype.org/content/repositories/snapshots/"
   }
 }
-project.ext.jomlVersion = "1.10.3"
+project.ext.jomlVersion = "1.10.4"
 dependencies {
   implementation "org.joml:joml:${jomlVersion}"
 }
