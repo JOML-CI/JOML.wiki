@@ -25,7 +25,7 @@ You can also use the latest snapshot release, which is deployed on [central.sona
   </repository>
 </repositories>
 ```
-Now, you can use a SNAPSHOT version, such as `1.10.8-SNAPSHOT` in the version tag of your JOML dependency.
+Now, you can use a SNAPSHOT version, such as `1.10.9-SNAPSHOT` in the version tag of your JOML dependency.
 
 ## Gradle Setup for Desktop
 
