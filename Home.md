@@ -13,12 +13,12 @@ JOML is deployed to [Maven Central](https://repo.maven.apache.org/maven2/org/jom
 </dependency>
 ```
 
-You can also use the latest snapshot release, which is deployed on [oss.sonatype.org](https://oss.sonatype.org/content/repositories/snapshots/org/joml/). For this, you have to add a repository declaration:
+You can also use the latest snapshot release, which is deployed on [central.sonatype.com](https://central.sonatype.com/repository/maven-snapshots/). For this, you have to add a repository declaration:
 ```xml
 <repositories>
   <repository>
-    <id>oss.sonatype.org</id>
-    <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
+    <id>central.sonatype.com</id>
+    <url>https://central.sonatype.com/repository/maven-snapshots/</url>
     <snapshots>
       <enabled>true</enabled>
     </snapshots>
@@ -34,7 +34,7 @@ In order to use JOML (either release or snapshot version) with your Gradle build
 repositories {
   mavenCentral()
   maven {
-    url "https://oss.sonatype.org/content/repositories/snapshots/"
+    url "https://central.sonatype.com/repository/maven-snapshots/"
   }
 }
 project.ext.jomlVersion = "1.10.8"
@@ -49,7 +49,7 @@ In order to use JOML with your Gradle build for Android, please add the followin
 ```gradle
 repositories {
   maven {
-    url "https://oss.sonatype.org/content/repositories/snapshots/"
+    url "https://central.sonatype.com/repository/maven-snapshots/"
   }
 }
 project.ext.jomlVersion = "1.9.3-SNAPSHOT"
