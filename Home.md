@@ -9,7 +9,7 @@ JOML is deployed to [Maven Central](https://repo.maven.apache.org/maven2/org/jom
 <dependency>
   <groupId>org.joml</groupId>
   <artifactId>joml</artifactId>
-  <version>1.10.8</version>
+  <version>1.10.9</version>
 </dependency>
 ```
 
@@ -25,7 +25,7 @@ You can also use the latest snapshot release, which is deployed on [central.sona
   </repository>
 </repositories>
 ```
-Now, you can use a SNAPSHOT version, such as `1.10.9-SNAPSHOT` in the version tag of your JOML dependency.
+Now, you can use a SNAPSHOT version, such as `1.10.10-SNAPSHOT` in the version tag of your JOML dependency.
 
 ## Gradle Setup for Desktop
 
@@ -37,7 +37,7 @@ repositories {
     url "https://central.sonatype.com/repository/maven-snapshots/"
   }
 }
-project.ext.jomlVersion = "1.10.8"
+project.ext.jomlVersion = "1.10.9"
 dependencies {
   implementation "org.joml:joml:${jomlVersion}"
 }
